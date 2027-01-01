@@ -24,7 +24,7 @@ This app requires an OpenWrt router with the LuCI web interface enabled. For rem
 
 Openwalla is an open-source project. For support, to report issues, or to view the source code, please visit our GitHub repository:
 
-https://github.com/benisai/Openwalla-APK
+https://github.com/benisai/Openwalla-WRT
 
 -----
 

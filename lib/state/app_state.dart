@@ -3406,7 +3406,7 @@ class AppState extends ChangeNotifier {
     final featureArgs = features.where((feature) => feature.trim().isNotEmpty);
     final commandParts = [
       openwallaInternetPreflightShellBlock,
-      'export OPENWALLA_RAW_BASE=https://raw.githubusercontent.com/benisai/Openwalla-APK/main/openwrt-setup',
+      'export OPENWALLA_RAW_BASE=https://raw.githubusercontent.com/benisai/Openwalla-WRT/main/openwrt-setup',
       'export OPENWALLA_ROOT=/tmp/openwalla/openwalla-app-setup',
       'fetch() { if command -v wget >/dev/null 2>&1; then wget -qO "\$2" "\$1"; else curl -fsSL "\$1" -o "\$2"; fi; }',
       'mkdir -p /tmp/openwalla',

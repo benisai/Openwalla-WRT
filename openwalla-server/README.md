@@ -13,7 +13,7 @@ Netify must listen on the router LAN address instead of only `127.0.0.1`. Openwa
 Run the bootstrap installer from the directory where Openwalla Server should be installed:
 
 ```sh
-wget -qO openwalla-server-install.sh https://raw.githubusercontent.com/benisai/Openwalla-APK/main/openwalla-server/install.sh
+wget -qO openwalla-server-install.sh https://raw.githubusercontent.com/benisai/Openwalla-WRT/main/openwalla-server/install.sh
 chmod +x openwalla-server-install.sh
 ./openwalla-server-install.sh
 ```
@@ -49,7 +49,7 @@ Docker still controls published host ports, mounted volumes and trusted-proxy/HT
 From the existing `openwalla-server` directory:
 
 ```sh
-wget -O /tmp/openwalla-server-install.sh https://raw.githubusercontent.com/benisai/Openwalla-APK/main/openwalla-server/install.sh
+wget -O /tmp/openwalla-server-install.sh https://raw.githubusercontent.com/benisai/Openwalla-WRT/main/openwalla-server/install.sh
 sudo env OPENWALLA_SERVER_DIR="$PWD" sh /tmp/openwalla-server-install.sh
 ```
 

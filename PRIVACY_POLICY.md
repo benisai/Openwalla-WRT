@@ -74,4 +74,4 @@ This policy may be updated when Openwalla's functionality or data practices chan
 
 ## 8. Contact
 
-Questions or concerns may be submitted through the [Openwalla issue tracker](https://github.com/benisai/Openwalla-APK/issues).
+Questions or concerns may be submitted through the [Openwalla issue tracker](https://github.com/benisai/Openwalla-WRT/issues).

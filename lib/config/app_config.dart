@@ -1,8 +1,8 @@
 class AppConfig {
   static const String githubRepositoryUrl =
-      'https://github.com/benisai/Openwalla-APK';
+      'https://github.com/benisai/Openwalla-WRT';
   static const String githubPubspecUrl =
-      'https://raw.githubusercontent.com/benisai/Openwalla-APK/main/pubspec.yaml';
+      'https://raw.githubusercontent.com/benisai/Openwalla-WRT/main/pubspec.yaml';
   static const String privacyPolicyUrl =
       '$githubRepositoryUrl/blob/main/PRIVACY_POLICY.md';
 

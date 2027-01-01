@@ -47,8 +47,8 @@ Start on a clean, synchronized `main` branch and run one of:
 
 After confirmation, follow the workflow at:
 
-<https://github.com/benisai/Openwalla-APK/actions/workflows/release.yml>
+<https://github.com/benisai/Openwalla-WRT/actions/workflows/release.yml>
 
 The completed release appears at:
 
-<https://github.com/benisai/Openwalla-APK/releases>
+<https://github.com/benisai/Openwalla-WRT/releases>

@@ -117,4 +117,4 @@ git tag -a "$TAG_VERSION" -m "Openwalla $TAG_VERSION (build $NEW_BUILD)"
 git push origin "$TAG_VERSION"
 
 print_status "$TAG_VERSION was dispatched. GitHub Actions will publish the signed APK and AAB."
-print_status "Track it at https://github.com/benisai/Openwalla-APK/actions/workflows/release.yml"
+print_status "Track it at https://github.com/benisai/Openwalla-WRT/actions/workflows/release.yml"

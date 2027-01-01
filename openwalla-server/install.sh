@@ -4,7 +4,7 @@
 
 set -eu
 
-RAW_BASE="${OPENWALLA_SERVER_RAW_BASE:-https://raw.githubusercontent.com/benisai/Openwalla-APK/main/openwalla-server}"
+RAW_BASE="${OPENWALLA_SERVER_RAW_BASE:-https://raw.githubusercontent.com/benisai/Openwalla-WRT/main/openwalla-server}"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" 2>/dev/null && pwd)"
 DEFAULT_INSTALL_DIR="$PWD/openwalla-server"
 if [ -f "$SCRIPT_DIR/Dockerfile" ] && [ -d "$SCRIPT_DIR/app" ]; then
