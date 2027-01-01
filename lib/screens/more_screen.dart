@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:openwalla/config/app_config.dart';
 import 'package:openwalla/main.dart';
 import 'package:openwalla/screens/about_screen.dart';
 import 'package:openwalla/screens/login_screen.dart';
@@ -200,7 +201,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                 );
               },
             ),
-            const LuciSectionHeader('Openwalla'),
+            const LuciSectionHeader(AppConfig.appName),
             _MoreScreenSection(
               tiles: [
                 _buildMoreTile(

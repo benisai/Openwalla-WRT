@@ -1,4 +1,4 @@
-# Releasing Openwalla
+# Releasing Openwalla-WRT
 
 `scripts/release.sh` bumps the app version, commits it to `main`, and pushes an annotated version tag. The tag starts the GitHub Actions release workflow, which tests the project, builds signed Android artifacts, and publishes a GitHub Release containing:
 

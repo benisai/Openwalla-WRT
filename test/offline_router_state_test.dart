@@ -440,7 +440,7 @@ void main() {
       expect(tester.getSize(logo), const Size(96, 96));
       expect(
         tester.getBottomLeft(logo).dy,
-        lessThan(tester.getTopLeft(find.text('Openwalla')).dy),
+        lessThan(tester.getTopLeft(find.text('Openwalla-WRT')).dy),
       );
       expect(
         (tester.widget<Image>(logo).image as AssetImage).assetName,

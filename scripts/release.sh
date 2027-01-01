@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Creates an Openwalla release tag. GitHub Actions builds and publishes the APK/AAB.
+# Creates an Openwalla-WRT release tag. GitHub Actions builds and publishes the APK/AAB.
 # Usage: ./scripts/release.sh [major|minor|patch]
 
 set -euo pipefail
@@ -106,14 +106,14 @@ rm pubspec.yaml.bak
 print_status "Committing version $NEW_VERSION..."
 git add pubspec.yaml
 git commit \
-    -m "Release Openwalla $TAG_VERSION" \
+    -m "Release Openwalla-WRT $TAG_VERSION" \
     -m "uploaded from macbook"
 
 print_status "Pushing main..."
 git push origin main
 
 print_status "Creating and pushing $TAG_VERSION..."
-git tag -a "$TAG_VERSION" -m "Openwalla $TAG_VERSION (build $NEW_BUILD)"
+git tag -a "$TAG_VERSION" -m "Openwalla-WRT $TAG_VERSION (build $NEW_BUILD)"
 git push origin "$TAG_VERSION"
 
 print_status "$TAG_VERSION was dispatched. GitHub Actions will publish the signed APK and AAB."

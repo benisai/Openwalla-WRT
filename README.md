@@ -1,13 +1,13 @@
-# Openwalla
+# Openwalla-WRT
 
 
-**Openwalla** is a modern Flutter app for managing and monitoring multiple OpenWrt/LuCI routers. It features an Openwalla-inspired dashboard UI, secure authentication, real-time stats, and seamless multi-router support.
+**Openwalla-WRT** is a modern Flutter app for managing and monitoring multiple OpenWrt/LuCI routers. It features a themed dashboard UI, secure authentication, real-time stats, and seamless multi-router support.
 
 ---
 
 ## Features
 
-Openwalla can install optional router components from **Manage Device > Router Setup**. Features marked **Built in** only require a normal OpenWrt LuCI/RPC installation.
+Openwalla-WRT can install optional router components from **Manage Device > Router Setup**. Features marked **Built in** only require a normal OpenWrt LuCI/RPC installation.
 
 ### Router and Network
 
@@ -29,35 +29,35 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 - **SSH Terminal** - Opens a router shell using the saved router credentials. `Relies on an OpenWrt SSH server, normally Dropbear.`
 
-- **Backup and Restore** - Exports or restores Openwalla state and selected router configuration. `Relies on the Openwalla state-sync helper for scheduled router-side backups.`
+- **Backup and Restore** - Exports or restores Openwalla-WRT state and selected router configuration. `Relies on the Openwalla-WRT state-sync helper for scheduled router-side backups.`
 
-- **Router Components** - Compares installed Openwalla helper versions with the published script version and redeploys them when needed. `Relies on Openwalla setup scripts.`
+- **Router Components** - Compares installed Openwalla-WRT helper versions with the published script version and redeploys them when needed. `Relies on Openwalla-WRT setup scripts.`
 
 ### Devices and Monitoring
 
-- **Device Inventory** - Tracks devices by MAC address with hostname, IPv4 address, interface, online state, and traffic totals. A one-minute job pings known clients in batches of five to supplement live discovery; missed replies use the existing offline timeout. `Relies on Openwalla devices collector, SQLite, ping, and nlbwmon.`
+- **Device Inventory** - Tracks devices by MAC address with hostname, IPv4 address, interface, online state, and traffic totals. A one-minute job pings known clients in batches of five to supplement live discovery; missed replies use the existing offline timeout. `Relies on Openwalla-WRT devices collector, SQLite, ping, and nlbwmon.`
 
-- **Pause and Block** - Applies device-specific access rules. Manual blocks and quarantine share one verified firewall engine; scheduled pauses use the scheduling helpers. `Relies on the Openwalla device-access engine, OpenWrt firewall, and scheduling helpers. conntrack clears existing device connections when available.`
+- **Pause and Block** - Applies device-specific access rules. Manual blocks and quarantine share one verified firewall engine; scheduled pauses use the scheduling helpers. `Relies on the Openwalla-WRT device-access engine, OpenWrt firewall, and scheduling helpers. conntrack clears existing device connections when available.`
 
-- **Quarantine** - Detects new devices through IPv4 discovery and blocks their routed IPv4/IPv6 traffic until approved. Router access remains available for recovery. Hidden devices are exempt, and release preserves independent manual or parental blocks. `Relies on the Openwalla devices collector, shared device-access engine, and OpenWrt firewall.`
+- **Quarantine** - Detects new devices through IPv4 discovery and blocks their routed IPv4/IPv6 traffic until approved. Router access remains available for recovery. Hidden devices are exempt, and release preserves independent manual or parental blocks. `Relies on the Openwalla-WRT devices collector, shared device-access engine, and OpenWrt firewall.`
 
-- **Parental Controls** - Groups devices and applies recurring access schedules. `Relies on Openwalla parental-control and scheduler helpers.`
+- **Parental Controls** - Groups devices and applies recurring access schedules. `Relies on Openwalla-WRT parental-control and scheduler helpers.`
 
-- **Live Throughput** - Displays current upload/download rates for the router and devices. `Relies on interface counters; per-device rates use the Openwalla device-speed helper and conntrack.`
+- **Live Throughput** - Displays current upload/download rates for the router and devices. `Relies on interface counters; per-device rates use the Openwalla-WRT device-speed helper and conntrack.`
 
-- **Bandwidth History** - Stores summarized per-device usage for dashboard and device views. `Relies on Openwalla bandwidth collector, SQLite, and conntrack.`
+- **Bandwidth History** - Stores summarized per-device usage for dashboard and device views. `Relies on Openwalla-WRT bandwidth collector, SQLite, and conntrack.`
 
 - **Statistics** - Shows vnStat interface history, nlbwmon device totals, protocols, and monthly usage. `Relies on vnstat/vnstat2, vnstati, and nlbwmon.`
 
-- **Network Performance** - Records latency, outages, Ethernet link state, DNS health, and scheduled speed tests. `Relies on Openwalla network, DNS, and speed-test monitor helpers.`
+- **Network Performance** - Records latency, outages, Ethernet link state, DNS health, and scheduled speed tests. `Relies on Openwalla-WRT network, DNS, and speed-test monitor helpers.`
 
-- **Notifications** - Stores router and Openwalla events in a local router database for the app inbox. `Relies on Openwalla notifications helper and SQLite.`
+- **Notifications** - Stores router and Openwalla-WRT events in a local router database for the app inbox. `Relies on Openwalla-WRT notifications helper and SQLite.`
 
 ### Flows
 
-- **Simple Network Flows** - Periodically reads IPv4 conntrack entries and stores a lightweight connection history. `Relies on Openwalla conntrack collector, conntrack, and SQLite.`
+- **Simple Network Flows** - Periodically reads IPv4 conntrack entries and stores a lightweight connection history. `Relies on Openwalla-WRT conntrack collector, conntrack, and SQLite.`
 
-- **Detailed Network Flows** - Reads Netify flow events with application, protocol, domain, destination, risk, and device details. `Relies on netifyd, the Openwalla Netify collector, and SQLite.` Use this instead of Simple Network Flows on routers with enough CPU and memory.
+- **Detailed Network Flows** - Reads Netify flow events with application, protocol, domain, destination, risk, and device details. `Relies on netifyd, the Openwalla-WRT Netify collector, and SQLite.` Use this instead of Simple Network Flows on routers with enough CPU and memory.
 
 - **Flow Usage Statistics** - Optionally aggregates Netify byte counters at a configurable polling interval. `Relies on Detailed Network Flows being installed and enabled.`
 
@@ -75,13 +75,13 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 - **Geo-Blocking** - Uses country IP feeds to block inbound and outbound traffic, with split country sets and NFT reporting counters. `Relies on banip and optionally luci-app-banip.`
 
-- **Tor Routing** - Routes all traffic or selected devices through Tor, with optional DNS routing. `Relies on tor, tor-geoip, and the Openwalla Tor helper.`
+- **Tor Routing** - Routes all traffic or selected devices through Tor, with optional DNS routing. `Relies on tor, tor-geoip, and the Openwalla-WRT Tor helper.`
 
-- **Tailscale** - Manages the Tailscale service, mesh VPN connection, routes, and exit-node options. `Relies on tailscale and the Openwalla Tailscale helper.`
+- **Tailscale** - Manages the Tailscale service, mesh VPN connection, routes, and exit-node options. `Relies on tailscale and the Openwalla-WRT Tailscale helper.`
 
 - **Multi-WAN** - Configures WAN failover, load balancing, members, policies, and rules. `Relies on mwan3, optionally luci-app-mwan3, and nftables compatibility packages when required.`
 
-- **Open Source** - GPLv3 licensed, with source code and releases published in the [Openwalla repository](https://github.com/benisai/Openwalla-WRT).
+- **Open Source** - GPLv3 licensed, with source code and releases published in the [Openwalla-WRT repository](https://github.com/benisai/Openwalla-WRT).
 
 ---
 
@@ -102,7 +102,7 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 | Dashboard | Dashboard Continued | Devices | Device Details |
 |-----------|---------------------|---------|----------------|
-| <a href="public/screenshots/dashboard.png"><img src="public/screenshots/dashboard.png" alt="Openwalla dashboard" width="200"/></a> | <a href="public/screenshots/dashboard-2.png"><img src="public/screenshots/dashboard-2.png" alt="Additional dashboard panels" width="200"/></a> | <a href="public/screenshots/devices.png"><img src="public/screenshots/devices.png" alt="Connected devices" width="200"/></a> | <a href="public/screenshots/device-details-2.png"><img src="public/screenshots/device-details-2.png" alt="Device details" width="200"/></a> |
+| <a href="public/screenshots/dashboard.png"><img src="public/screenshots/dashboard.png" alt="Openwalla-WRT dashboard" width="200"/></a> | <a href="public/screenshots/dashboard-2.png"><img src="public/screenshots/dashboard-2.png" alt="Additional dashboard panels" width="200"/></a> | <a href="public/screenshots/devices.png"><img src="public/screenshots/devices.png" alt="Connected devices" width="200"/></a> | <a href="public/screenshots/device-details-2.png"><img src="public/screenshots/device-details-2.png" alt="Device details" width="200"/></a> |
 
 ### Network and Wi-Fi
 
@@ -126,13 +126,13 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 | Manage Device | Settings | Dashboard Settings | Services |
 |---------------|----------|--------------------|----------|
-| <a href="public/screenshots/manage-device.png"><img src="public/screenshots/manage-device.png" alt="Router management" width="200"/></a> | <a href="public/screenshots/more-settings.png"><img src="public/screenshots/more-settings.png" alt="Openwalla settings" width="200"/></a> | <a href="public/screenshots/dashboard-settings.png"><img src="public/screenshots/dashboard-settings.png" alt="Dashboard customization" width="200"/></a> | <a href="public/screenshots/services.png"><img src="public/screenshots/services.png" alt="Router services" width="200"/></a> |
+| <a href="public/screenshots/manage-device.png"><img src="public/screenshots/manage-device.png" alt="Router management" width="200"/></a> | <a href="public/screenshots/more-settings.png"><img src="public/screenshots/more-settings.png" alt="Openwalla-WRT settings" width="200"/></a> | <a href="public/screenshots/dashboard-settings.png"><img src="public/screenshots/dashboard-settings.png" alt="Dashboard customization" width="200"/></a> | <a href="public/screenshots/services.png"><img src="public/screenshots/services.png" alt="Router services" width="200"/></a> |
 
 ### DNS and Routing
 
 | DNS | Port Forwarding | Routing | About |
 |-----|-----------------|---------|-------|
-| <a href="public/screenshots/dns.png"><img src="public/screenshots/dns.png" alt="DNS settings" width="200"/></a> | <a href="public/screenshots/port-forwarding.png"><img src="public/screenshots/port-forwarding.png" alt="Port forwarding rules" width="200"/></a> | <a href="public/screenshots/routing.png"><img src="public/screenshots/routing.png" alt="Network routing" width="200"/></a> | <a href="public/screenshots/about.png"><img src="public/screenshots/about.png" alt="About Openwalla" width="200"/></a> |
+| <a href="public/screenshots/dns.png"><img src="public/screenshots/dns.png" alt="DNS settings" width="200"/></a> | <a href="public/screenshots/port-forwarding.png"><img src="public/screenshots/port-forwarding.png" alt="Port forwarding rules" width="200"/></a> | <a href="public/screenshots/routing.png"><img src="public/screenshots/routing.png" alt="Network routing" width="200"/></a> | <a href="public/screenshots/about.png"><img src="public/screenshots/about.png" alt="About Openwalla-WRT" width="200"/></a> |
 
 ---
 
@@ -140,22 +140,22 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 ### Set Up with the App
 
-1. Install Openwalla from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.mobile) after the listing is published, or use a release from the [Openwalla repository](https://github.com/benisai/Openwalla-WRT/releases).
+1. Install Openwalla-WRT from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.mobile) after the listing is published, or use a release from the [Openwalla-WRT repository](https://github.com/benisai/Openwalla-WRT/releases).
 2. Connect the phone to the OpenWrt router's LAN or Wi-Fi network.
-3. Open Openwalla and enter the router address, normally `192.168.1.1`, the OpenWrt username, normally `root`, and the router password.
-4. Tap **Connect**. Openwalla securely saves the router profile when credential saving is enabled.
+3. Open Openwalla-WRT and enter the router address, normally `192.168.1.1`, the OpenWrt username, normally `root`, and the router password.
+4. Tap **Connect**. Openwalla-WRT securely saves the router profile when credential saving is enabled.
 5. Open **More > Manage Device > Router Setup** after connecting.
 6. Choose a setup profile and review its components:
-   - **Basic Install** installs the core packages and helpers Openwalla needs.
+   - **Basic Install** installs the core packages and helpers Openwalla-WRT needs.
    - **Standard Install** adds AdBlock, parental controls, quarantine, Smart Queue, DDNS, and WireGuard.
    - **Advanced Install** adds Policy-Based Routing to Basic and Standard.
    - **Everything** installs all bundled router features, including Netify Detailed Flow.
-   - **Custom Install** lets you select the exact packages and Openwalla components to install or redeploy.
+   - **Custom Install** lets you select the exact packages and Openwalla-WRT components to install or redeploy.
 7. Tap **Install via SSH**. Installation runs independently on the router while the app reads its progress log. Phone sleep or an SSH disconnection does not stop the router job. If the app is closed, repeat the same installation selection to reconnect to its saved job. Package installation requires the router to have internet access.
 
 Installer logs and machine-readable results are stored under `/tmp/openwalla/install/<job-id>/` as `install.log` and `status.json`. Router reboots interrupt installation and clear these temporary records; jobs are not automatically rerun after a reboot. Router Setup also retains its existing timestamped logs under `/root/openwalla/install-logs/`.
 
-> **Login hint:** If Openwalla reports missing RPC permissions or cannot complete the first login, tap **Need help?** on the login page. Choose **Copy RPC ACL via SSH** to copy and apply Openwalla's bundled access-control file. This works without router internet access; enter the SSH password, or leave it blank when a fresh router does not have one yet. Return to the login page and connect again afterward.
+> **Login hint:** If Openwalla-WRT reports missing RPC permissions or cannot complete the first login, tap **Need help?** on the login page. Choose **Copy RPC ACL via SSH** to copy and apply Openwalla-WRT's bundled access-control file. This works without router internet access; enter the SSH password, or leave it blank when a fresh router does not have one yet. Return to the login page and connect again afterward.
 
 ### Build from Source
 
@@ -202,25 +202,25 @@ lib/
 - All credentials are stored securely on-device
 - HTTPS and self-signed certificate support
 - No analytics or tracking
-- Read the [Openwalla Privacy Policy](PRIVACY_POLICY.md) for details about router data, optional self-hosted servers, and deletion.
+- Read the [Openwalla-WRT Privacy Policy](PRIVACY_POLICY.md) for details about router data, optional self-hosted servers, and deletion.
 
 ---
 
 ## Troubleshooting
 
-- **Cannot connect to the router** - Confirm the phone is connected to the router's LAN or Wi-Fi, verify the router address in LuCI, and include a custom port when one is configured. Openwalla supports both HTTP and HTTPS.
-- **Login works in LuCI but fails in Openwalla** - Tap **Need help?** on the login page, choose **Copy RPC ACL via SSH**, apply the bundled permissions, and connect again.
+- **Cannot connect to the router** - Confirm the phone is connected to the router's LAN or Wi-Fi, verify the router address in LuCI, and include a custom port when one is configured. Openwalla-WRT supports both HTTP and HTTPS.
+- **Login works in LuCI but fails in Openwalla-WRT** - Tap **Need help?** on the login page, choose **Copy RPC ACL via SSH**, apply the bundled permissions, and connect again.
 - **Fresh router has no password** - Leave the SSH password blank in the login-page RPC ACL helper. After connecting, set a root password under **More > Manage Device > Router Password**.
-- **Access denied or session expired** - Tap **Check Again** or refresh the page. Openwalla will renew the LuCI session and retry feature validation without marking installed software as missing.
+- **Access denied or session expired** - Tap **Check Again** or refresh the page. Openwalla-WRT will renew the LuCI session and retry feature validation without marking installed software as missing.
 - **Router Setup says there is no internet** - Configure the WAN or Wi-Fi repeater first, then rerun Router Setup. The bundled RPC ACL helper works offline, but OpenWrt package installation requires internet access.
 - **Router Setup stops or produces no more output** - Verify the saved root password and test the connection under **Manage Device > Router Setup > SSH Terminal**. Then rerun the selected setup profile.
 - **A feature says it is not installed** - Use the feature's **Check Again** button. If it is genuinely missing, install its standalone component from the feature card or Router Setup.
 - **Router components are out of date** - Open **About**, tap **Router Components** to run the version check, then open Router Components and redeploy the helpers.
-- **App cannot reconnect after a LAN IP change** - Join the router's new subnet or reconnect Wi-Fi, then reopen Openwalla. The saved router profile is updated to the new LAN address automatically.
+- **App cannot reconnect after a LAN IP change** - Join the router's new subnet or reconnect Wi-Fi, then reopen Openwalla-WRT. The saved router profile is updated to the new LAN address automatically.
 - **Statistics is empty** - Install the Statistics tools from the Statistics page or Router Setup. Statistics relies on `vnstat`/`vnstat2` and `nlbwmon`.
 - **Network Flows is empty** - Install either Simple Flows or Detailed Flows, enable the Flows dashboard option, and verify the corresponding collector is running. Detailed Flows requires `netifyd` and should not be installed alongside Simple Flows.
-- **Devices are missing or stale** - Pull to refresh the Devices page and verify the Openwalla devices collector is installed under Router Components.
-- **Package installation fails** - Refresh the router's package indexes and confirm its configured OpenWrt feeds match the installed firmware release. Openwalla prefers `apk` and falls back to `opkg` when needed.
+- **Devices are missing or stale** - Pull to refresh the Devices page and verify the Openwalla-WRT devices collector is installed under Router Components.
+- **Package installation fails** - Refresh the router's package indexes and confirm its configured OpenWrt feeds match the installed firmware release. Openwalla-WRT prefers `apk` and falls back to `opkg` when needed.
 - **Advanced RPC check** - On the router, run `ubus list luci-rpc` and `ubus call luci-rpc getNetworkDevices '{}'`. If those fail, reapply the bundled RPC ACL from the login page or restart `rpcd`.
 
 ---

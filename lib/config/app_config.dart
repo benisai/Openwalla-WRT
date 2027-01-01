@@ -1,4 +1,5 @@
 class AppConfig {
+  static const String appName = 'Openwalla-WRT';
   static const String githubRepositoryUrl =
       'https://github.com/benisai/Openwalla-WRT';
   static const String githubPubspecUrl =

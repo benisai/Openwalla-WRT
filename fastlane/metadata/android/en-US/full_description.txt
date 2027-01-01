@@ -1,6 +1,6 @@
-Take full control of your OpenWrt router with Openwalla. Our app offers a modern, intuitive interface to securely manage your home network from anywhere.
+Take full control of your OpenWrt router with Openwalla-WRT. Our app offers a modern, intuitive interface to securely manage your home network from anywhere.
 
-Designed for both power users and network enthusiasts, Openwalla simplifies router management without sacrificing functionality.
+Designed for both power users and network enthusiasts, Openwalla-WRT simplifies router management without sacrificing functionality.
 
 <b>Key Features:</b>
 
@@ -22,7 +22,7 @@ This app requires an OpenWrt router with the LuCI web interface enabled. For rem
 
 <b>Support & Source Code:</b>
 
-Openwalla is an open-source project. For support, to report issues, or to view the source code, please visit our GitHub repository:
+Openwalla-WRT is an open-source project. For support, to report issues, or to view the source code, please visit our GitHub repository:
 
 https://github.com/benisai/Openwalla-WRT
 

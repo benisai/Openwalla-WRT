@@ -181,11 +181,14 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
-                'Openwalla',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w900,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppConfig.appName,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -256,7 +259,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     vertical: 6,
                   ),
                   leading: Icon(Icons.code_rounded, color: colors.primary),
-                  title: const Text('Openwalla on GitHub'),
+                  title: const Text('${AppConfig.appName} on GitHub'),
                   subtitle: const Text('benisai/Openwalla-WRT'),
                   trailing: const Icon(Icons.open_in_new_rounded),
                   onTap: () =>
@@ -279,7 +282,9 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     color: colors.primary,
                   ),
                   title: const Text('Privacy Policy'),
-                  subtitle: const Text('How Openwalla handles your data'),
+                  subtitle: const Text(
+                    'How ${AppConfig.appName} handles your data',
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded),
                   onTap: () => _openLink(context, AppConfig.privacyPolicyUrl),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:openwalla/config/app_config.dart';
 
 import 'package:openwalla/state/app_state.dart';
 import 'package:openwalla/screens/login_screen.dart';
@@ -132,7 +133,7 @@ class LuCIApp extends ConsumerWidget {
     return MaterialApp(
       navigatorKey: rootNavigatorKey,
       navigatorObservers: [livePollingRouteObserver],
-      title: 'Openwalla',
+      title: AppConfig.appName,
       theme: _buildOpenwallaTheme(Brightness.light, appState.themeAccent),
       darkTheme: _buildOpenwallaTheme(Brightness.dark, appState.themeAccent),
       themeMode: appState.themeMode,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:openwalla/config/app_config.dart';
 import 'package:openwalla/main.dart';
 import 'package:openwalla/models/dashboard_preferences.dart';
 import 'package:openwalla/widgets/ssh_console_sheet.dart';
@@ -33,7 +34,7 @@ class _WelcomeSetupScreenState extends ConsumerState<WelcomeSetupScreen> {
       showSshConsoleSheet(
         context: context,
         controller: console,
-        title: 'Openwalla Setup',
+        title: '${AppConfig.appName} Setup',
       ).whenComplete(console.dispose),
     );
 
@@ -127,7 +128,9 @@ class _WelcomeSetupScreenState extends ConsumerState<WelcomeSetupScreen> {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      _complete ? 'Router is ready' : 'Welcome to Openwalla',
+                      _complete
+                          ? 'Router is ready'
+                          : 'Welcome to ${AppConfig.appName}',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.w900),
@@ -136,7 +139,7 @@ class _WelcomeSetupScreenState extends ConsumerState<WelcomeSetupScreen> {
                     Text(
                       _complete
                           ? 'The core Openwalla components were installed successfully.'
-                          : 'Openwalla needs a small set of components on your router before monitoring and device features can work.',
+                          : '${AppConfig.appName} needs a small set of components on your router before monitoring and device features can work.',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: colors.onSurfaceVariant,

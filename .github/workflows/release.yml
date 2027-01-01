@@ -1,4 +1,4 @@
-name: Release Openwalla
+name: Release Openwalla-WRT
 
 on:
   push:
@@ -93,7 +93,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release_base="Openwalla-v${{ steps.version.outputs.version_name }}-build${{ steps.version.outputs.build_number }}"
+          release_base="Openwalla-WRT-v${{ steps.version.outputs.version_name }}-build${{ steps.version.outputs.build_number }}"
           mkdir -p dist/release
           cp build/app/outputs/flutter-apk/app-release.apk "dist/release/${release_base}.apk"
           cp build/app/outputs/bundle/release/app-release.aab "dist/release/${release_base}.aab"
@@ -103,7 +103,7 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Openwalla-${{ steps.version.outputs.app_version }}
+          name: Openwalla-WRT-${{ steps.version.outputs.app_version }}
           path: dist/release/*
           if-no-files-found: error
           retention-days: 30
@@ -117,4 +117,4 @@ jobs:
             --verify-tag \
             --generate-notes \
             --latest \
-            --title "Openwalla ${GITHUB_REF_NAME}"
+            --title "Openwalla-WRT ${GITHUB_REF_NAME}"

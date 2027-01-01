@@ -318,7 +318,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(child: Text('Exit Openwalla?')),
+                  const Expanded(child: Text('Exit ${AppConfig.appName}?')),
                 ],
               ),
               content: const Text('Are you sure you want to exit the app?'),
@@ -399,7 +399,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       mode: LaunchMode.externalApplication,
     );
     if (!success && mounted) {
-      context.showToastError('Could not open Openwalla on GitHub');
+      context.showToastError('Could not open ${AppConfig.appName} on GitHub');
     }
   }
 
@@ -458,7 +458,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       } else {
         console.setOutput(
           result.output.trim().isEmpty
-              ? 'Openwalla RPC ACL installation completed. Return to Openwalla and connect again.'
+              ? 'Openwalla RPC ACL installation completed. Return to ${AppConfig.appName} and connect again.'
               : result.output.trimRight(),
         );
       }
@@ -610,14 +610,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                         width: 96,
                                         height: 96,
                                         fit: BoxFit.contain,
-                                        semanticLabel: 'Openwalla logo',
+                                        semanticLabel:
+                                            '${AppConfig.appName} logo',
                                       ),
                                     ),
                                     const SizedBox(height: 16),
-                                    Text(
-                                      'Openwalla',
-                                      style: textTheme.headlineLarge?.copyWith(
-                                        fontWeight: FontWeight.bold,
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        AppConfig.appName,
+                                        style: textTheme.headlineLarge
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(height: 4),
@@ -1378,7 +1383,7 @@ class _LoginHelpSheetState extends State<_LoginHelpSheet> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Connect to Openwalla',
+                    'Connect to ${AppConfig.appName}',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
@@ -1429,7 +1434,7 @@ class _LoginHelpSheetState extends State<_LoginHelpSheet> {
                 OutlinedButton.icon(
                   onPressed: widget.onOpenGitHub,
                   icon: const Icon(Icons.open_in_new_rounded),
-                  label: const Text('Open Openwalla on GitHub'),
+                  label: const Text('Open ${AppConfig.appName} on GitHub'),
                 ),
                 const SizedBox(height: 18),
                 _buildSshActionTile(
