@@ -161,5 +161,5 @@ status|status-lines)
 		exit 0
 	)
 	;;
-*) echo 'Usage: openwalla-install-job.sh start|status|launch JOB_ID [line-offset|command args...]' >&2; exit 2 ;;
+*) echo 'Usage: openwalla-wrt-install-job.sh start|status|launch JOB_ID [line-offset|command args...]' >&2; exit 2 ;;
 esac

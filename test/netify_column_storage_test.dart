@@ -95,7 +95,7 @@ void main() {
     db = '${root.path}/flows.sqlite';
     environment = {
       'COLLECTOR': File(
-        'openwrt-setup/files/openwalla-netify-collector.sh',
+        'openwrt-setup/files/openwalla-wrt-netify-collector.sh',
       ).absolute.path,
       'OPENWALLA_NETIFY_COLLECTOR_SOURCE_ONLY': '1',
       'SQLITE_BIN': '/usr/bin/sqlite3',

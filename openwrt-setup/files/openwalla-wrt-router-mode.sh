@@ -7,11 +7,11 @@ STATE="${OPENWALLA_MODE_STATE:-/etc/openwalla/router-mode}"
 CONFIG="${OPENWALLA_MODE_CONFIG:-/etc/config}"
 SYS="${OPENWALLA_MODE_SYS:-/sys/class/net}"
 RUN="${OPENWALLA_RUNTIME_DIR:-/tmp/openwalla}"
-INIT="${OPENWALLA_MODE_INIT:-/etc/init.d/openwalla-router-mode}"
+INIT="${OPENWALLA_MODE_INIT:-/etc/init.d/openwalla-wrt-router-mode}"
 NET="${OPENWALLA_MODE_NETWORK:-/etc/init.d/network}"
 DNS="${OPENWALLA_MODE_DNS:-/etc/init.d/dnsmasq}"
 ODHCP="${OPENWALLA_MODE_ODHCP:-/etc/init.d/odhcpd}"
-SELF="${OPENWALLA_MODE_SELF:-/usr/bin/openwalla-router-mode}"
+SELF="${OPENWALLA_MODE_SELF:-/usr/bin/openwalla-wrt-router-mode}"
 PENDING="$STATE/pending"
 get() { uci -q -c "$CONFIG" get "$1" 2>/dev/null || true; }
 read_file() { cat "$1" 2>/dev/null || true; }
@@ -283,5 +283,5 @@ watch)
 		if expired; then "$SELF" revert "$(read_file "$PENDING/id")" || true; fi
 		sleep 2
 	done;;
-*) fail 'Usage: openwalla-router-mode {status|prepare ID ap IP MASK GATEWAY|prepare ID router|confirm ID|revert ID|recover-boot}';;
+*) fail 'Usage: openwalla-wrt-router-mode {status|prepare ID ap IP MASK GATEWAY|prepare ID router|confirm ID|revert ID|recover-boot}';;
 esac

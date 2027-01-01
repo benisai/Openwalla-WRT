@@ -15,7 +15,7 @@ Future<String> runAwk(String program, String input, List<String> vars) async {
 
 void main() {
   final script = File(
-    'openwrt-setup/files/openwalla-device-traffic-summary.sh',
+    'openwrt-setup/files/openwalla-wrt-device-traffic-summary.sh',
   ).readAsStringSync();
   final conntrack = script
       .split('flows="\$flow_mode" \'\n')[1]

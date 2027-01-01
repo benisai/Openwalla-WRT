@@ -1,4 +1,4 @@
-# Sourced by openwalla-adblock-reports. Own only the settings we change.
+# Sourced by openwalla-wrt-adblock-reports. Own only the settings we change.
 dnsmasq_section() {
 	index="$(get adblock.global.adb_dnsinstance)"; index="${index:-0}"
 	case "$index" in *[!0-9]*) fail 'dnsmasq reporting currently supports one AdBlock DNS instance.';; esac

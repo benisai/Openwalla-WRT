@@ -3,6 +3,10 @@
 
 **Openwalla-WRT** is a modern Flutter app for managing and monitoring multiple OpenWrt/LuCI routers. It features a themed dashboard UI, secure authentication, real-time stats, and seamless multi-router support.
 
+Fresh installations use the Android/iOS ID `app.openwalla.wrt` and router services
+named `openwalla-wrt-*`. Install the matching app and router components together;
+this namespace does not migrate older app installations or service names.
+
 ---
 
 ## Features
@@ -140,7 +144,7 @@ Openwalla-WRT can install optional router components from **Manage Device > Rout
 
 ### Set Up with the App
 
-1. Install Openwalla-WRT from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.mobile) after the listing is published, or use a release from the [Openwalla-WRT repository](https://github.com/benisai/Openwalla-WRT/releases).
+1. Install Openwalla-WRT from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.wrt) after the listing is published, or use a release from the [Openwalla-WRT repository](https://github.com/benisai/Openwalla-WRT/releases).
 2. Connect the phone to the OpenWrt router's LAN or Wi-Fi network.
 3. Open Openwalla-WRT and enter the router address, normally `192.168.1.1`, the OpenWrt username, normally `root`, and the router password.
 4. Tap **Connect**. Openwalla-WRT securely saves the router profile when credential saving is enabled.

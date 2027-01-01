@@ -6,20 +6,20 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwalla network monitor"
 
-require_file "$FILES_DIR/openwalla-network-monitor.sh"
-require_file "$FILES_DIR/openwalla-network-monitor.init"
+require_file "$FILES_DIR/openwalla-wrt-network-monitor.sh"
+require_file "$FILES_DIR/openwalla-wrt-network-monitor.init"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
 ensure_openwalla_config
 ensure_uci_section ping_monitor ping
 
-install_file "$FILES_DIR/openwalla-network-monitor.sh" /usr/bin/openwalla-network-monitor 0755
-install_file "$FILES_DIR/openwalla-network-monitor.init" /etc/init.d/openwalla-network-monitor 0755
+install_file "$FILES_DIR/openwalla-wrt-network-monitor.sh" /usr/bin/openwalla-wrt-network-monitor 0755
+install_file "$FILES_DIR/openwalla-wrt-network-monitor.init" /etc/init.d/openwalla-wrt-network-monitor 0755
 install_rpcd_acl
 
 set_uci_default openwalla.ping_monitor.enabled "1"
@@ -39,7 +39,7 @@ set_uci_default openwalla.ping_monitor.wireguard_state_file "/tmp/openwalla/open
 set_uci_default openwalla.ping_monitor.wireguard_active_window "180"
 uci commit openwalla
 
-/usr/bin/openwalla-network-monitor --once || true
-enable_restart_service openwalla-network-monitor
+/usr/bin/openwalla-wrt-network-monitor --once || true
+enable_restart_service openwalla-wrt-network-monitor
 
 log "Network monitor installed."

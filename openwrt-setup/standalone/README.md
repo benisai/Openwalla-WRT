@@ -48,7 +48,7 @@ remain unchanged. Temporary job files disappear on router reboot, and an
 interrupted installation is never automatically repeated.
 
 For low-space routers, the mobile app downloads only the selected installer
-scripts and `standalone/lib/openwalla-standalone-common.sh` into `/tmp/openwalla`. The
+scripts and `standalone/lib/openwalla-wrt-standalone-common.sh` into `/tmp/openwalla`. The
 shared helper fetches each required file from `openwrt-setup/files/` with
 `wget` or `curl` only when that installer needs it.
 

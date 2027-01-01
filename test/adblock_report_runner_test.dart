@@ -143,10 +143,10 @@ void main() {
   late String db;
   late int now;
   final helper = File(
-    'openwrt-setup/files/openwalla-adblock-reports.sh',
+    'openwrt-setup/files/openwalla-wrt-adblock-reports.sh',
   ).absolute.path;
   final parser = File(
-    'openwrt-setup/files/openwalla-adblock-reports.awk',
+    'openwrt-setup/files/openwalla-wrt-adblock-reports.awk',
   ).absolute.path;
   Future<ProcessResult> run(List<String> args) =>
       Process.run('/bin/sh', [helper, ...args], environment: env);
@@ -210,10 +210,10 @@ void main() {
       'OPENWALLA_DNSMASQ_INIT': '${root.path}/bin/dnsmasq',
       'OPENWALLA_ADBLOCK_PARSER': parser,
       'OPENWALLA_DNSMASQ_HELPER': File(
-        'openwrt-setup/files/openwalla-adblock-dnsmasq.sh',
+        'openwrt-setup/files/openwalla-wrt-adblock-dnsmasq.sh',
       ).absolute.path,
       'OPENWALLA_DNSMASQ_PARSER': File(
-        'openwrt-setup/files/openwalla-adblock-dnsmasq.awk',
+        'openwrt-setup/files/openwalla-wrt-adblock-dnsmasq.awk',
       ).absolute.path,
       'OPENWALLA_DNS_LOG': '${root.path}/dnsmasq.log',
       'OPENWALLA_ADBLOCK_RULES': '${root.path}/adb_list.overall',
@@ -835,7 +835,7 @@ esac
       final installer = File(
         'openwrt-setup/standalone/install-adblock.sh',
       ).readAsStringSync();
-      expect(installer, contains('openwalla-adblock-reports.awk'));
+      expect(installer, contains('openwalla-wrt-adblock-reports.awk'));
       expect(installer, contains('set_uci adblock.global.adb_report "1"'));
       expect(
         installer,

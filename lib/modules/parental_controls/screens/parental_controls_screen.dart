@@ -103,9 +103,9 @@ class _ParentalControlsScreenState extends ConsumerState<ParentalControlsScreen>
       await appState.installOpenwallaSetupFeatures(
         const ['scheduler'],
         postInstallCheck:
-            '[ -x /usr/bin/openwalla-parental ] && '
-            '/usr/bin/openwalla-parental profile-list >/dev/null 2>&1 && '
-            'grep -q "openwalla-parental apply" /etc/crontabs/root 2>/dev/null && '
+            '[ -x /usr/bin/openwalla-wrt-parental ] && '
+            '/usr/bin/openwalla-wrt-parental profile-list >/dev/null 2>&1 && '
+            'grep -q "openwalla-wrt-parental apply" /etc/crontabs/root 2>/dev/null && '
             'echo OK',
         onOutput: (chunk) {
           outputBuffer.write(chunk);

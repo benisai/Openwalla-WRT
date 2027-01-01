@@ -449,7 +449,7 @@ install_prune_cron() {
 		: >"$tmp"
 	fi
 	if [ "$enabled" = "1" ]; then
-		echo "0 0 * * * /usr/bin/openwalla-netify-collector --scheduled-prune $PRUNE_CRON_MARKER" >>"$tmp"
+		echo "0 0 * * * /usr/bin/openwalla-wrt-netify-collector --scheduled-prune $PRUNE_CRON_MARKER" >>"$tmp"
 	fi
 	cp "$tmp" "$CRON_PATH"
 	rm -f "$tmp"
@@ -463,8 +463,8 @@ install_prune_cron() {
 
 scheduled_prune() {
 	log "starting scheduled Netify database prune"
-	[ -x /etc/init.d/openwalla-netify-collector ] && /etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || true
-	trap '[ -x /etc/init.d/openwalla-netify-collector ] && /etc/init.d/openwalla-netify-collector start >/dev/null 2>&1 || true' EXIT
+	[ -x /etc/init.d/openwalla-wrt-netify-collector ] && /etc/init.d/openwalla-wrt-netify-collector stop >/dev/null 2>&1 || true
+	trap '[ -x /etc/init.d/openwalla-wrt-netify-collector ] && /etc/init.d/openwalla-wrt-netify-collector start >/dev/null 2>&1 || true' EXIT
 	refresh_runtime_config
 	prune_db
 	log "scheduled Netify database prune complete"
@@ -953,9 +953,9 @@ main() {
 
 	require_dependencies
 	if [ "${1:-}" = "--compact-db" ]; then
-		if [ -x /etc/init.d/openwalla-netify-collector ] && /etc/init.d/openwalla-netify-collector running; then
-			/etc/init.d/openwalla-netify-collector stop || exit 1
-			trap '/etc/init.d/openwalla-netify-collector start >/dev/null 2>&1 || true' EXIT
+		if [ -x /etc/init.d/openwalla-wrt-netify-collector ] && /etc/init.d/openwalla-wrt-netify-collector running; then
+			/etc/init.d/openwalla-wrt-netify-collector stop || exit 1
+			trap '/etc/init.d/openwalla-wrt-netify-collector start >/dev/null 2>&1 || true' EXIT
 		fi
 		refresh_runtime_config
 		compact_db

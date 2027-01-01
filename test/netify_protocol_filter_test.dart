@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final collector = File(
-    'openwrt-setup/files/openwalla-netify-collector.sh',
+    'openwrt-setup/files/openwalla-wrt-netify-collector.sh',
   ).absolute.path;
 
   Future<bool> skipped(

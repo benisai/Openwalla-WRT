@@ -1,4 +1,4 @@
-package app.openwalla.mobile
+package app.openwalla.wrt
 
 import android.os.Build
 import androidx.core.view.WindowCompat

@@ -32,7 +32,7 @@ void main() {
     'collector distinguishes manual, legacy manual, and automatic quarantine',
     () async {
       final source = File(
-        'openwrt-setup/files/openwalla-devices-collector.sh',
+        'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
       ).readAsStringSync();
       final function = shellFunction(source, 'collect_firewall_macs');
       const firewall = '''
@@ -70,7 +70,7 @@ firewall.disabled.enabled='0'
 
   test('collector rebuilds cached quarantine flags from firewall rules', () {
     final source = File(
-      'openwrt-setup/files/openwalla-devices-collector.sh',
+      'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
     ).readAsStringSync();
     final reset = source.indexOf('UPDATE devices SET quarantined=0;');
     final rebuild = source.indexOf('UPDATE devices SET quarantined=1');
@@ -83,7 +83,7 @@ firewall.disabled.enabled='0'
     'collector discovers configured router interface MAC addresses',
     () async {
       final source = File(
-        'openwrt-setup/files/openwalla-devices-collector.sh',
+        'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
       ).readAsStringSync();
       final function = shellFunction(source, 'collect_router_macs');
       final result = await Process.run('sh', [
@@ -108,7 +108,7 @@ collect_router_macs
 
   test('collector discovers and excludes every router IPv4 address', () async {
     final source = File(
-      'openwrt-setup/files/openwalla-devices-collector.sh',
+      'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
     ).readAsStringSync();
     final function = shellFunction(source, 'collect_router_ipv4');
     final result = await Process.run('sh', [
@@ -136,7 +136,7 @@ collect_router_ipv4
 
   test('configured DHCP names win and replace stale cached names', () {
     final source = File(
-      'openwrt-setup/files/openwalla-devices-collector.sh',
+      'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
     ).readAsStringSync();
     final candidates = source.substring(
       source.indexOf('collect_candidates()'),
@@ -156,7 +156,7 @@ collect_router_ipv4
 
   test('collector reads actual iwinfo associations on the LAN radio', () async {
     final source = File(
-      'openwrt-setup/files/openwalla-devices-collector.sh',
+      'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
     ).readAsStringSync();
     final function = shellFunction(source, 'collect_wireless');
     final result = await Process.run('sh', [
@@ -188,7 +188,7 @@ collect_wireless
     'failed quarantine is retried without remembering or notifying success',
     () async {
       final source = File(
-        'openwrt-setup/files/openwalla-devices-collector.sh',
+        'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
       ).readAsStringSync();
       final functions = [
         'process_new_device',
@@ -241,7 +241,7 @@ grep -qx aa:bb:cc:dd:ee:ff "\$STATE_FILE" || exit 15
     'existing IPv4 quarantine rules upgrade through the shared engine once',
     () async {
       final source = File(
-        'openwrt-setup/files/openwalla-devices-collector.sh',
+        'openwrt-setup/files/openwalla-wrt-devices-collector.sh',
       ).readAsStringSync();
       final directory = await Directory.systemTemp.createTemp(
         'openwalla-quarantine-upgrade-',

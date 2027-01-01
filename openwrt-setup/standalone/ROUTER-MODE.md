@@ -65,10 +65,10 @@ entry points refuse to run while a mode transaction is pending.
 For diagnostics over SSH:
 
 ```sh
-/usr/bin/openwalla-router-mode status
+/usr/bin/openwalla-wrt-router-mode status
 # Revert an active transaction immediately:
 ID="$(cat /etc/openwalla/router-mode/pending/id)"
-/usr/bin/openwalla-router-mode revert "$ID"
+/usr/bin/openwalla-wrt-router-mode revert "$ID"
 ```
 
 The status response is an internal pipe-delimited protocol. Do not delete the

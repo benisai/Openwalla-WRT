@@ -6,7 +6,7 @@ void main() {
     final response = [
       0,
       {
-        'openwalla-device-quarantine': {
+        'openwalla-wrt-device-quarantine': {
           'instances': {
             'instance1': {'running': true, 'pid': 2481},
           },
@@ -19,7 +19,7 @@ void main() {
 
   test('reports stopped when procd has no running instance', () {
     final response = {
-      'openwalla-device-quarantine': {
+      'openwalla-wrt-device-quarantine': {
         'instances': {
           'instance1': {'running': false},
         },

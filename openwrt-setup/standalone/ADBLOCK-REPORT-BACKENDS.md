@@ -13,8 +13,8 @@ capture again. Disabling Openwalla reporting also restores logging options.
 Equivalent CLI commands:
 
 ```sh
-/usr/bin/openwalla-adblock-reports set-backend dnsmasq
-/usr/bin/openwalla-adblock-reports set-backend tcpdump
+/usr/bin/openwalla-wrt-adblock-reports set-backend dnsmasq
+/usr/bin/openwalla-wrt-adblock-reports set-backend tcpdump
 uci -q get openwalla.adblock_reports.backend
 ```
 
@@ -24,7 +24,7 @@ supports one selected AdBlock dnsmasq instance, with `adb_dns='dnsmasq'`.
 
 ## Collection
 
-- Service: `openwalla-adblock-reports`; interval defaults to 60 seconds.
+- Service: `openwalla-wrt-adblock-reports`; interval defaults to 60 seconds.
 - Log: `/tmp/openwalla-dnsmasq.log`, rotated to `.1` after a successful import
   when it reaches 1 MiB. Rotation is checked once per interval, not a hard
   instantaneous size cap. Logging can grow if the importer is stopped/failing.

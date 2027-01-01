@@ -11,12 +11,12 @@ void main() {
     () async {
       final source = await rootBundle.loadString('openwrt-setup/rpcd-acl.json');
       final decoded = jsonDecode(source) as Map<String, dynamic>;
-      final openwalla = decoded['openwalla'] as Map<String, dynamic>;
+      final openwalla = decoded['openwalla-wrt'] as Map<String, dynamic>;
       final write = openwalla['write'] as Map<String, dynamic>;
       final file = write['file'] as Map<String, dynamic>;
 
       expect(file['/bin/sh'], contains('exec'));
-      expect(file['/usr/bin/openwalla-router-mode'], contains('exec'));
+      expect(file['/usr/bin/openwalla-wrt-router-mode'], contains('exec'));
       expect(openwalla['read'], isA<Map<String, dynamic>>());
       final read = openwalla['read'] as Map<String, dynamic>;
       expect(read['uci'], contains('system'));

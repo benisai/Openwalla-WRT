@@ -24,11 +24,11 @@ class RouterAclService {
     : _sshService = sshService ?? SshService();
 
   static const aclAssetPath = 'openwrt-setup/rpcd-acl.json';
-  static const aclRouterPath = '/usr/share/rpcd/acl.d/openwalla.json';
+  static const aclRouterPath = '/usr/share/rpcd/acl.d/openwalla-wrt.json';
 
   static const checkCommand =
       '''
-if [ -s $aclRouterPath ] && grep -q '"openwalla"' $aclRouterPath 2>/dev/null; then
+if [ -s $aclRouterPath ] && grep -q '"openwalla-wrt"' $aclRouterPath 2>/dev/null; then
   echo OPENWALLA_ACL_PRESENT
 else
   echo OPENWALLA_ACL_MISSING

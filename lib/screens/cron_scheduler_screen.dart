@@ -530,7 +530,7 @@ class _CronEditorSheetState extends State<_CronEditorSheet> {
                         ),
                         _CommandChip(
                           'Network Monitor',
-                          '/usr/bin/openwalla-network-monitor --once',
+                          '/usr/bin/openwalla-wrt-network-monitor --once',
                           _commandController,
                         ),
                         _CommandChip(

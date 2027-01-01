@@ -2091,36 +2091,40 @@ class AppState extends ChangeNotifier {
   static const List<({String name, String label, String category})>
   _managedServices = [
     (
-      name: 'openwalla-network-monitor',
+      name: 'openwalla-wrt-network-monitor',
       label: 'Network Monitor',
       category: 'Openwalla',
     ),
     (
-      name: 'openwalla-dns-monitor',
+      name: 'openwalla-wrt-dns-monitor',
       label: 'DNS Monitor',
       category: 'Openwalla',
     ),
     (
-      name: 'openwalla-devices-collector',
+      name: 'openwalla-wrt-devices-collector',
       label: 'Devices Collector',
       category: 'Openwalla',
     ),
     (
-      name: 'openwalla-device-bandwidth-collector',
+      name: 'openwalla-wrt-device-bandwidth-collector',
       label: 'Bandwidth Collector',
       category: 'Openwalla',
     ),
     (
-      name: 'openwalla-connection-flows-collector',
+      name: 'openwalla-wrt-connection-flows-collector',
       label: 'Simple Flow Collector',
       category: 'Openwalla',
     ),
     (
-      name: 'openwalla-netify-collector',
+      name: 'openwalla-wrt-netify-collector',
       label: 'Detailed Flow Collector',
       category: 'Openwalla',
     ),
-    (name: 'openwalla-state-sync', label: 'State Sync', category: 'Openwalla'),
+    (
+      name: 'openwalla-wrt-state-sync',
+      label: 'State Sync',
+      category: 'Openwalla',
+    ),
     (name: 'netifyd', label: 'Netify', category: 'Router'),
     (name: 'vnstat', label: 'vnStat', category: 'Router'),
     (name: 'nlbwmon', label: 'nlbwmon', category: 'Router'),
@@ -3473,9 +3477,9 @@ class AppState extends ChangeNotifier {
   Future<bool> hasParentalControlsSupport({BuildContext? context}) async {
     if (_reviewerModeEnabled) return true;
     return _routerCommandSucceeds(
-      '[ -x /usr/bin/openwalla-parental ] && '
-      '/usr/bin/openwalla-parental profile-list >/dev/null 2>&1 && '
-      'grep -q "openwalla-parental apply" /etc/crontabs/root 2>/dev/null && '
+      '[ -x /usr/bin/openwalla-wrt-parental ] && '
+      '/usr/bin/openwalla-wrt-parental profile-list >/dev/null 2>&1 && '
+      'grep -q "openwalla-wrt-parental apply" /etc/crontabs/root 2>/dev/null && '
       'echo OK',
       context: context,
     );
@@ -3523,7 +3527,7 @@ class AppState extends ChangeNotifier {
     }
     if (_reviewerModeEnabled) return true;
     final hasInstalledScripts = await _routerCommandSucceeds(
-      '[ -x /usr/bin/openwalla-network-monitor ] && [ -x /usr/bin/openwalla-dns-monitor ] && [ -x /usr/bin/openwalla-speedtest-monitor ] && echo OK',
+      '[ -x /usr/bin/openwalla-wrt-network-monitor ] && [ -x /usr/bin/openwalla-wrt-dns-monitor ] && [ -x /usr/bin/openwalla-wrt-speedtest-monitor ] && echo OK',
       context: context,
     );
     if (hasInstalledScripts) return true;
@@ -3565,7 +3569,7 @@ class AppState extends ChangeNotifier {
     if (hasNetifyTable) return true;
 
     final hasNetifyInstall = await _routerCommandSucceeds(
-      'if [ -x /usr/bin/openwalla-netify-collector ] || [ -x /etc/init.d/openwalla-netify-collector ] || command -v netifyd >/dev/null 2>&1; then echo OK; else exit 1; fi',
+      'if [ -x /usr/bin/openwalla-wrt-netify-collector ] || [ -x /etc/init.d/openwalla-wrt-netify-collector ] || command -v netifyd >/dev/null 2>&1; then echo OK; else exit 1; fi',
     );
     if (hasNetifyInstall) return true;
 
@@ -3623,8 +3627,8 @@ class AppState extends ChangeNotifier {
       return true;
     }
     return _routerCommandSucceeds(
-      '[ -x /usr/bin/openwalla-connection-flow-collector ] || '
-      '[ -x /etc/init.d/openwalla-connection-flows-collector ]',
+      '[ -x /usr/bin/openwalla-wrt-connection-flow-collector ] || '
+      '[ -x /etc/init.d/openwalla-wrt-connection-flows-collector ]',
     );
   }
 
@@ -3865,7 +3869,7 @@ if [ -f "\$CONF" ]; then
     sed -i "/^\\[socket\\]/a listen_address[0] = \$LISTEN" "\$CONF"
   fi
 fi
-${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || true' : '/etc/init.d/openwalla-netify-collector restart >/dev/null 2>&1 || /etc/init.d/openwalla-netify-collector start >/dev/null 2>&1 || true'}
+${external ? '/etc/init.d/openwalla-wrt-netify-collector stop >/dev/null 2>&1 || true' : '/etc/init.d/openwalla-wrt-netify-collector restart >/dev/null 2>&1 || /etc/init.d/openwalla-wrt-netify-collector start >/dev/null 2>&1 || true'}
 /etc/init.d/netifyd restart >/dev/null 2>&1 || /etc/init.d/netifyd start >/dev/null 2>&1 || true
 ''';
   }
@@ -4062,13 +4066,13 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       OpenwrtFeature.sqm =>
         r'([ -x /etc/init.d/sqm ] || command -v sqm >/dev/null 2>&1 || [ -d /usr/lib/sqm ] || opkg list-installed 2>/dev/null | grep -Eq "^(sqm-scripts|luci-app-sqm) ") && echo OK',
       OpenwrtFeature.tor =>
-        r'([ -x /usr/bin/openwalla-tor ] && command -v tor >/dev/null 2>&1) && echo OK',
+        r'([ -x /usr/bin/openwalla-wrt-tor ] && command -v tor >/dev/null 2>&1) && echo OK',
       OpenwrtFeature.tailscale =>
-        r'([ -x /usr/bin/openwalla-tailscale ] && command -v tailscale >/dev/null 2>&1) && echo OK',
+        r'([ -x /usr/bin/openwalla-wrt-tailscale ] && command -v tailscale >/dev/null 2>&1) && echo OK',
       OpenwrtFeature.mwan3 =>
         r'([ -x /etc/init.d/mwan3 ] && command -v mwan3 >/dev/null 2>&1 && [ -f /etc/config/mwan3 ]) && echo OK',
       OpenwrtFeature.quarantine =>
-        r'([ -x /usr/bin/openwalla-devices-collector ] && [ -x /etc/init.d/openwalla-devices-collector ] && uci -q get openwalla.quarantine >/dev/null 2>&1) && echo OK',
+        r'([ -x /usr/bin/openwalla-wrt-devices-collector ] && [ -x /etc/init.d/openwalla-wrt-devices-collector ] && uci -q get openwalla.quarantine >/dev/null 2>&1) && echo OK',
       OpenwrtFeature.geoBlocking =>
         r'([ -x /etc/init.d/banip ] && uci -q get banip.global >/dev/null 2>&1) && echo OK',
     };
@@ -4194,7 +4198,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
           router.useHttps,
           object: 'service',
           method: 'list',
-          params: {'name': 'openwalla-devices-collector'},
+          params: {'name': 'openwalla-wrt-devices-collector'},
         );
         running = routerServiceResponseIsRunning(result);
       } catch (error) {
@@ -4265,9 +4269,9 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       config: 'openwalla',
     );
     await runRouterSetupCommand(
-      '/etc/init.d/openwalla-devices-collector enable 2>/dev/null || true; '
-      '/etc/init.d/openwalla-devices-collector restart 2>/dev/null || '
-      '/etc/init.d/openwalla-devices-collector start 2>/dev/null || true; '
+      '/etc/init.d/openwalla-wrt-devices-collector enable 2>/dev/null || true; '
+      '/etc/init.d/openwalla-wrt-devices-collector restart 2>/dev/null || '
+      '/etc/init.d/openwalla-wrt-devices-collector start 2>/dev/null || true; '
       'sleep 1; true',
     );
     final state = await _readQuarantineServiceState();
@@ -4283,7 +4287,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
   Future<void> runQuarantineDiscovery({BuildContext? context}) async {
     if (_reviewerModeEnabled) return;
     await runRouterSetupCommand(
-      '/usr/bin/openwalla-devices-collector --once',
+      '/usr/bin/openwalla-wrt-devices-collector --once',
       context: context,
     );
     notifyListeners();
@@ -4513,7 +4517,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       return const OpenwallaTorSettings(running: true);
     }
     final output = await runRouterSetupCommand(
-      '/usr/bin/openwalla-tor status',
+      '/usr/bin/openwalla-wrt-tor status',
       context: context,
     );
     var mode = TorRoutingMode.none;
@@ -4559,7 +4563,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       );
     }
     final output = await runRouterSetupCommand(
-      '/usr/bin/openwalla-tailscale status',
+      '/usr/bin/openwalla-wrt-tailscale status',
       context: context,
     );
     final values = <String, String>{};
@@ -4585,7 +4589,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
 
   Future<String> startTailscaleLogin({BuildContext? context}) {
     return runRouterSetupCommand(
-      '/usr/bin/openwalla-tailscale login',
+      '/usr/bin/openwalla-wrt-tailscale login',
       context: context,
     );
   }
@@ -4607,7 +4611,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       'uci set openwalla.tailscale.accept_routes=${settings.acceptRoutes ? '1' : '0'}',
       'uci set openwalla.tailscale.advertise_exit_node=${settings.advertiseExitNode ? '1' : '0'}',
       'uci commit openwalla',
-      '/usr/bin/openwalla-tailscale apply',
+      '/usr/bin/openwalla-wrt-tailscale apply',
     ];
     await runRouterSetupCommand(commands.join('; '), context: context);
   }
@@ -4615,7 +4619,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
   Future<void> disconnectTailscale({BuildContext? context}) async {
     if (_reviewerModeEnabled) return;
     await runRouterSetupCommand(
-      '/usr/bin/openwalla-tailscale down',
+      '/usr/bin/openwalla-wrt-tailscale down',
       context: context,
     );
   }
@@ -4645,7 +4649,7 @@ ${external ? '/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || tru
       for (final mac in macs)
         'uci add_list openwalla.tor.device_mac=${_shellQuote(mac)}',
       'uci commit openwalla',
-      '/usr/bin/openwalla-tor apply',
+      '/usr/bin/openwalla-wrt-tor apply',
     ];
     await runRouterSetupCommand(commands.join('; '), context: context);
   }
@@ -6451,7 +6455,7 @@ done | sort -nr | head -n ''' +
       return const [
         'Fri Sep 11 10:14:03 2026 daemon.info dnsmasq[1321]: started, version 2.90 cachesize 150',
         'Fri Sep 11 10:14:05 2026 daemon.notice netifd: Interface lan is now up',
-        'Fri Sep 11 10:14:07 2026 user.info openwalla-network-monitor: latency 18.4ms target=benisai.com',
+        'Fri Sep 11 10:14:07 2026 user.info openwalla-wrt-network-monitor: latency 18.4ms target=benisai.com',
         'Fri Sep 11 10:14:12 2026 kern.info kernel: br-lan: port 1(eth0) entered forwarding state',
       ].take(safeLimit).toList();
     }
@@ -7158,7 +7162,7 @@ done | sort -nr | head -n ''' +
         object: 'file',
         method: 'exec',
         params: {
-          'command': '/usr/bin/openwalla-device-traffic-summary',
+          'command': '/usr/bin/openwalla-wrt-device-traffic-summary',
           'params': const ['--flows'],
         },
         context: context,
@@ -9173,7 +9177,7 @@ done | sort -nr | head -n ''' +
       object: 'file',
       method: 'exec',
       params: {
-        'command': '/usr/bin/openwalla-adblock-reports',
+        'command': '/usr/bin/openwalla-wrt-adblock-reports',
         'params': [
           'query',
           '--search',
@@ -9227,7 +9231,7 @@ done | sort -nr | head -n ''' +
       object: 'file',
       method: 'exec',
       params: {
-        'command': '/usr/bin/openwalla-adblock-reports',
+        'command': '/usr/bin/openwalla-wrt-adblock-reports',
         'params': ['set-backend', backend],
       },
       receiveTimeout: const Duration(seconds: 120),
@@ -9294,7 +9298,7 @@ done | sort -nr | head -n ''' +
         object: 'file',
         method: 'exec',
         params: {
-          'command': '/usr/bin/openwalla-adblock-reports',
+          'command': '/usr/bin/openwalla-wrt-adblock-reports',
           'params': ['check'],
         },
       );
@@ -9405,8 +9409,8 @@ done | sort -nr | head -n ''' +
         'command': '/bin/sh',
         'params': [
           '-c',
-          'if [ -x /usr/bin/openwalla-adblock-reports ]; then '
-              '/usr/bin/openwalla-adblock-reports configure ${settings.reportEnabled ? '1' : '0'}; fi',
+          'if [ -x /usr/bin/openwalla-wrt-adblock-reports ]; then '
+              '/usr/bin/openwalla-wrt-adblock-reports configure ${settings.reportEnabled ? '1' : '0'}; fi',
         ],
       },
     );
@@ -11489,7 +11493,7 @@ done | sort -nr | head -n ''' +
     if (!_rpcCallSucceeded(commitResult)) {
       throw StateError('The router did not commit the Ping Test settings.');
     }
-    await _runOptionalInitAction('openwalla-network-monitor', 'restart');
+    await _runOptionalInitAction('openwalla-wrt-network-monitor', 'restart');
     if (_dashboardData != null) {
       _dashboardData!['pingThresholdMs'] = settings.thresholdMs;
     }
@@ -11552,7 +11556,7 @@ done | sort -nr | head -n ''' +
     if (!_rpcCallSucceeded(commitResult)) {
       throw StateError('The router did not commit the DNS Test settings.');
     }
-    await _runOptionalInitAction('openwalla-dns-monitor', 'restart');
+    await _runOptionalInitAction('openwalla-wrt-dns-monitor', 'restart');
   }
 
   Future<List<PingMonitorSample>> fetchPingMonitorSamples({
@@ -11695,11 +11699,11 @@ done | sort -nr | head -n ''' +
         'command': '/bin/sh',
         'params': [
           '-c',
-          '[ -x /usr/bin/openwalla-speedtest-monitor ] || { echo "Speedtest monitor is not installed"; exit 1; }; '
+          '[ -x /usr/bin/openwalla-wrt-speedtest-monitor ] || { echo "Speedtest monitor is not installed"; exit 1; }; '
               'mkdir -p /tmp/openwalla; '
-              'LOG=/tmp/openwalla/openwalla-speedtest-monitor.last.log; '
+              'LOG=/tmp/openwalla/openwalla-wrt-speedtest-monitor.last.log; '
               ': >"\$LOG"; '
-              '/usr/bin/openwalla-speedtest-monitor --once >"\$LOG" 2>&1 </dev/null & '
+              '/usr/bin/openwalla-wrt-speedtest-monitor --once >"\$LOG" 2>&1 </dev/null & '
               'PID=\$!; sleep 1; '
               'if ! kill -0 "\$PID" 2>/dev/null; then wait "\$PID"; CODE=\$?; if [ "\$CODE" != "0" ]; then cat "\$LOG"; exit "\$CODE"; fi; fi; '
               'echo OPENWALLA_SPEEDTEST_STARTED',
@@ -12574,7 +12578,7 @@ done | sort -nr | head -n ''' +
       config: 'openwalla',
     );
     final output = await runRouterSetupCommand(
-      r'MARKER="# OPENWALLA_SPEEDTEST_MONITOR"; CRON="/etc/crontabs/root"; mkdir -p /tmp/openwalla; TMP="/tmp/openwalla/.openwalla_cron_app.$$"; HOUR="$(uci -q get openwalla.speedtest_monitor.run_hour 2>/dev/null || echo 3)"; MINUTE="$(uci -q get openwalla.speedtest_monitor.run_minute 2>/dev/null || echo 15)"; ENABLED="$(uci -q get openwalla.speedtest_monitor.enabled 2>/dev/null || echo 1)"; uci -q delete openwalla.speedtest_monitor.run_date >/dev/null 2>&1 || true; uci commit openwalla; case "$HOUR" in ""|*[!0-9]*) HOUR=3 ;; esac; case "$MINUTE" in ""|*[!0-9]*) MINUTE=15 ;; esac; [ "$HOUR" -gt 23 ] && HOUR=3; [ "$MINUTE" -gt 59 ] && MINUTE=15; if [ -f "$CRON" ]; then grep -v "$MARKER" "$CRON" >"$TMP" 2>/dev/null || : >"$TMP"; else : >"$TMP"; fi; if [ "$ENABLED" = "1" ]; then echo "$MINUTE $HOUR * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-speedtest-monitor --scheduled >/tmp/openwalla/openwalla-speedtest-monitor.last.log 2>&1 $MARKER" >>"$TMP"; fi; mv "$TMP" "$CRON"; if [ -x /etc/init.d/cron ]; then /etc/init.d/cron enable >/dev/null 2>&1 || true; /etc/init.d/cron restart >/dev/null 2>&1 || /etc/init.d/cron start >/dev/null 2>&1 || true; elif [ -x /etc/init.d/crond ]; then /etc/init.d/crond enable >/dev/null 2>&1 || true; /etc/init.d/crond restart >/dev/null 2>&1 || /etc/init.d/crond start >/dev/null 2>&1 || true; fi; if [ "$ENABLED" = "1" ]; then grep -Fq "$MARKER" "$CRON" || exit 1; fi; echo OPENWALLA_SPEEDTEST_CRON_OK',
+      r'MARKER="# OPENWALLA_SPEEDTEST_MONITOR"; CRON="/etc/crontabs/root"; mkdir -p /tmp/openwalla; TMP="/tmp/openwalla/.openwalla_cron_app.$$"; HOUR="$(uci -q get openwalla.speedtest_monitor.run_hour 2>/dev/null || echo 3)"; MINUTE="$(uci -q get openwalla.speedtest_monitor.run_minute 2>/dev/null || echo 15)"; ENABLED="$(uci -q get openwalla.speedtest_monitor.enabled 2>/dev/null || echo 1)"; uci -q delete openwalla.speedtest_monitor.run_date >/dev/null 2>&1 || true; uci commit openwalla; case "$HOUR" in ""|*[!0-9]*) HOUR=3 ;; esac; case "$MINUTE" in ""|*[!0-9]*) MINUTE=15 ;; esac; [ "$HOUR" -gt 23 ] && HOUR=3; [ "$MINUTE" -gt 59 ] && MINUTE=15; if [ -f "$CRON" ]; then grep -v "$MARKER" "$CRON" >"$TMP" 2>/dev/null || : >"$TMP"; else : >"$TMP"; fi; if [ "$ENABLED" = "1" ]; then echo "$MINUTE $HOUR * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-speedtest-monitor --scheduled >/tmp/openwalla/openwalla-wrt-speedtest-monitor.last.log 2>&1 $MARKER" >>"$TMP"; fi; mv "$TMP" "$CRON"; if [ -x /etc/init.d/cron ]; then /etc/init.d/cron enable >/dev/null 2>&1 || true; /etc/init.d/cron restart >/dev/null 2>&1 || /etc/init.d/cron start >/dev/null 2>&1 || true; elif [ -x /etc/init.d/crond ]; then /etc/init.d/crond enable >/dev/null 2>&1 || true; /etc/init.d/crond restart >/dev/null 2>&1 || /etc/init.d/crond start >/dev/null 2>&1 || true; fi; if [ "$ENABLED" = "1" ]; then grep -Fq "$MARKER" "$CRON" || exit 1; fi; echo OPENWALLA_SPEEDTEST_CRON_OK',
     );
     if (!output.contains('OPENWALLA_SPEEDTEST_CRON_OK')) {
       throw StateError('Router did not confirm the speedtest schedule');
@@ -12699,7 +12703,7 @@ done | sort -nr | head -n ''' +
   }) async {
     if (_reviewerModeEnabled) {
       return _managedServices.map((service) {
-        final running = service.name != 'openwalla-netify-collector';
+        final running = service.name != 'openwalla-wrt-netify-collector';
         return OpenwallaServiceStatus(
           name: service.name,
           label: service.label,
@@ -12731,7 +12735,7 @@ done | sort -nr | head -n ''' +
         'echo "\$status" | grep -Eiq "running|active with|started" && running=1; '
         'if [ "\$running" = "0" ]; then '
         'case "\$svc" in '
-        'openwalla-connection-flows-collector) pgrep -f "/usr/bin/openwalla-connection-flow-collector" >/dev/null 2>&1 && running=1 ;; '
+        'openwalla-wrt-connection-flows-collector) pgrep -f "/usr/bin/openwalla-wrt-connection-flow-collector" >/dev/null 2>&1 && running=1 ;; '
         '*) pgrep -f "/usr/bin/\$svc" >/dev/null 2>&1 && running=1 ;; '
         'esac; '
         'fi; '
@@ -12792,7 +12796,7 @@ done | sort -nr | head -n ''' +
         object: 'file',
         method: 'exec',
         params: {
-          'command': '/usr/bin/openwalla-state-sync',
+          'command': '/usr/bin/openwalla-wrt-state-sync',
           'params': ['status'],
         },
         context: context,
@@ -12803,7 +12807,7 @@ done | sort -nr | head -n ''' +
       Logger.debug('Optional Openwalla state backup status stack: $stack');
       try {
         final sshOutput = await runRouterSetupCommandViaSsh(
-          '/usr/bin/openwalla-state-sync status',
+          '/usr/bin/openwalla-wrt-state-sync status',
         );
         return _parseStateBackupStatus(sshOutput);
       } catch (sshError, sshStack) {
@@ -12879,7 +12883,7 @@ done | sort -nr | head -n ''' +
       object: 'file',
       method: 'exec',
       params: {
-        'command': '/usr/bin/openwalla-state-sync',
+        'command': '/usr/bin/openwalla-wrt-state-sync',
         'params': [action],
       },
       context: context,
@@ -14140,8 +14144,8 @@ done | sort -nr | head -n ''' +
 
   Future<String> fetchRootCrontab({BuildContext? context}) async {
     if (_reviewerModeEnabled) {
-      return '0 4 * * * /usr/bin/openwalla-state-sync save\n'
-          '*/15 * * * * /usr/bin/openwalla-network-monitor --once\n'
+      return '0 4 * * * /usr/bin/openwalla-wrt-state-sync save\n'
+          '*/15 * * * * /usr/bin/openwalla-wrt-network-monitor --once\n'
           '# 30 2 * * 0 /sbin/wifi reload\n';
     }
     final router = _routerService?.selectedRouter;
@@ -14974,7 +14978,7 @@ done | sort -nr | head -n ''' +
         object: 'file',
         method: 'exec',
         params: {
-          'command': '/usr/bin/openwalla-devices-collector',
+          'command': '/usr/bin/openwalla-wrt-devices-collector',
           'params': ['--once'],
         },
         context: context,
@@ -15981,7 +15985,7 @@ uci commit dhcp
       router.useHttps,
       object: 'file',
       method: 'exec',
-      params: {'command': '/usr/bin/openwalla-scheduler', 'params': args},
+      params: {'command': '/usr/bin/openwalla-wrt-scheduler', 'params': args},
       context: context,
     );
     return _commandOutput(result);
@@ -16002,7 +16006,7 @@ uci commit dhcp
       router.useHttps,
       object: 'file',
       method: 'exec',
-      params: {'command': '/usr/bin/openwalla-parental', 'params': args},
+      params: {'command': '/usr/bin/openwalla-wrt-parental', 'params': args},
       context: context,
     );
   }
@@ -16664,8 +16668,8 @@ uci commit dhcp
         "UPDATE devices SET hidden=1, quarantined=0, scheduled_block=0, schedule_until='', status='offline' WHERE lower(mac)='$escapedMac';";
     final command =
         '${_sqliteCommand(_devicesDbExpression(), sql)}; '
-        'if [ -x /usr/bin/openwalla-devices-collector ]; then '
-        '/usr/bin/openwalla-devices-collector --hide ${_shellQuote(normalizedMac)}; '
+        'if [ -x /usr/bin/openwalla-wrt-devices-collector ]; then '
+        '/usr/bin/openwalla-wrt-devices-collector --hide ${_shellQuote(normalizedMac)}; '
         'fi';
     await _apiService!.call(
       router.ipAddress,

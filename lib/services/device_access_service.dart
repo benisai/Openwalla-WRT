@@ -26,7 +26,7 @@ class DeviceAccessService {
     final source =
         await (loadScript?.call() ??
             rootBundle.loadString(
-              'openwrt-setup/files/openwalla-device-access.sh',
+              'openwrt-setup/files/openwalla-wrt-device-access.sh',
             ));
     final script = '$source\nopenwalla_device_access "\$1" "\$2" "\$3" "\$4"\n';
     final args = [
@@ -38,7 +38,7 @@ class DeviceAccessService {
     final expected = 'OPENWALLA_DEVICE_ACCESS_OK|${args.take(3).join('|')}';
     dynamic response;
     try {
-      response = await rpc(['-c', script, 'openwalla-device-access', ...args]);
+      response = await rpc(['-c', script, 'openwalla-wrt-device-access', ...args]);
     } catch (_) {
       final output = await ssh(script, args);
       if (!output.split('\n').contains(expected)) {

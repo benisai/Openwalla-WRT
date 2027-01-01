@@ -9,14 +9,14 @@ fail() { echo "$*" >&2; exit 1; }
 SQLITE="$(command -v sqlite3 || command -v sqlite3-cli || true)"
 DB="$(get openwalla.adblock_reports.db_path)"
 DB="${DB:-/tmp/openwalla/openwalla-adblock.sqlite}"
-PARSER="${OPENWALLA_ADBLOCK_PARSER:-/usr/libexec/openwalla-adblock-reports.awk}"
-INIT="${OPENWALLA_ADBLOCK_INIT:-/etc/init.d/openwalla-adblock-reports}"
+PARSER="${OPENWALLA_ADBLOCK_PARSER:-/usr/libexec/openwalla-wrt-adblock-reports.awk}"
+INIT="${OPENWALLA_ADBLOCK_INIT:-/etc/init.d/openwalla-wrt-adblock-reports}"
 DNSMASQ_INIT="${OPENWALLA_DNSMASQ_INIT:-/etc/init.d/dnsmasq}"
 RUNTIME="${OPENWALLA_RUNTIME_DIR:-/tmp/openwalla}"
 ADBLOCK_INIT="${OPENWALLA_ADBLOCK_SERVICE:-/etc/init.d/adblock}"
 LEASES="${OPENWALLA_DHCP_LEASES:-/tmp/dhcp.leases}"
-DNSMASQ_HELPER="${OPENWALLA_DNSMASQ_HELPER:-/usr/libexec/openwalla-adblock-dnsmasq.sh}"
-DNSMASQ_PARSER="${OPENWALLA_DNSMASQ_PARSER:-/usr/libexec/openwalla-adblock-dnsmasq.awk}"
+DNSMASQ_HELPER="${OPENWALLA_DNSMASQ_HELPER:-/usr/libexec/openwalla-wrt-adblock-dnsmasq.sh}"
+DNSMASQ_PARSER="${OPENWALLA_DNSMASQ_PARSER:-/usr/libexec/openwalla-wrt-adblock-dnsmasq.awk}"
 DNS_LOG="${OPENWALLA_DNS_LOG:-/tmp/openwalla-dnsmasq.log}"
 backend() {
 	BACKEND="${1:-$(get openwalla.adblock_reports.backend)}"; BACKEND="${BACKEND:-tcpdump}"
@@ -222,5 +222,5 @@ case "${1:-}" in
 	run) run;;
 	collect) collect;;
 	query) shift; query "$@";;
-	*) fail 'Usage: openwalla-adblock-reports {check|init-db|configure 0|1|set-backend tcpdump|dnsmasq|collect|run|query [--search text] [--before id] [--limit count] [--backend-info 0|1]}';;
+	*) fail 'Usage: openwalla-wrt-adblock-reports {check|init-db|configure 0|1|set-backend tcpdump|dnsmasq|collect|run|query [--search text] [--before id] [--limit count] [--backend-info 0|1]}';;
 esac

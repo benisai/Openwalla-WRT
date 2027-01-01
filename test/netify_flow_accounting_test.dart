@@ -51,7 +51,7 @@ $steps
     root = await Directory.systemTemp.createTemp('openwalla-flow-test-');
     db = '${root.path}/stats.sqlite';
     final source = await File(
-      'openwrt-setup/files/openwalla-netify-collector.sh',
+      'openwrt-setup/files/openwalla-wrt-netify-collector.sh',
     ).readAsString();
     functions = source.substring(
       source.indexOf('flow_stats_init_db()'),

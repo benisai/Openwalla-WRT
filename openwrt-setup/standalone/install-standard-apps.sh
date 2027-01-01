@@ -6,7 +6,7 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing standard Openwrt applications for Openwalla"
 
@@ -14,8 +14,8 @@ log "Installing standard Openwrt applications for Openwalla"
 
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
-require_file "$FILES_DIR/openwalla-router-mode.sh"
-require_file "$FILES_DIR/openwalla-router-mode.init"
+require_file "$FILES_DIR/openwalla-wrt-router-mode.sh"
+require_file "$FILES_DIR/openwalla-wrt-router-mode.init"
 
 update_package_feeds
 install_pkg_if_available "uhttpd-mod-ubus"
@@ -30,9 +30,9 @@ command -v timeout >/dev/null 2>&1 || { log "BusyBox timeout is required for Rou
 
 ensure_openwalla_config
 install_rpcd_acl
-install_file "$FILES_DIR/openwalla-router-mode.sh" /usr/bin/openwalla-router-mode 0755
-install_file "$FILES_DIR/openwalla-router-mode.init" /etc/init.d/openwalla-router-mode 0755
-/etc/init.d/openwalla-router-mode enable || exit 1
+install_file "$FILES_DIR/openwalla-wrt-router-mode.sh" /usr/bin/openwalla-wrt-router-mode 0755
+install_file "$FILES_DIR/openwalla-wrt-router-mode.init" /etc/init.d/openwalla-wrt-router-mode 0755
+/etc/init.d/openwalla-wrt-router-mode enable || exit 1
 
 if uci -q get uhttpd.main >/dev/null 2>&1; then
 	set_uci uhttpd.main.home "/www"

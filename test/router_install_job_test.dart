@@ -9,7 +9,7 @@ void main() {
   late Directory root;
   late Map<String, String> env;
   final helper = File(
-    'openwrt-setup/files/openwalla-install-job.sh',
+    'openwrt-setup/files/openwalla-wrt-install-job.sh',
   ).absolute.path;
 
   Future<ProcessResult> invoke(List<String> args) =>
@@ -260,7 +260,7 @@ exit 127
       await start('resume-old-reader', 'echo existing-install-completed\n');
       await finish('resume-old-reader');
       await File(
-        '${root.path}/runtime/openwalla-install-job.sh',
+        '${root.path}/runtime/openwalla-wrt-install-job.sh',
       ).writeAsString('#!/bin/sh\nbase64 missing\nexit 127\n');
       pending = jsonEncode({
         'id': 'resume-old-reader',
@@ -280,10 +280,10 @@ exit 127
       '${root.path}/standalone/lib',
     ).create(recursive: true);
     await File(
-      'openwrt-setup/standalone/lib/openwalla-standalone-common.sh',
-    ).copy('${standalone.path}/openwalla-standalone-common.sh');
+      'openwrt-setup/standalone/lib/openwalla-wrt-standalone-common.sh',
+    ).copy('${standalone.path}/openwalla-wrt-standalone-common.sh');
     await Directory('${root.path}/files').create();
-    await File(helper).copy('${root.path}/files/openwalla-install-job.sh');
+    await File(helper).copy('${root.path}/files/openwalla-wrt-install-job.sh');
     final bin = await Directory('${root.path}/bin').create();
     final id = await File(
       '${bin.path}/id',
@@ -292,7 +292,7 @@ exit 127
     final installer = await File('${root.path}/standalone/install-example.sh')
         .writeAsString('''
 #!/bin/sh
-. "\$(dirname "\$0")/lib/openwalla-standalone-common.sh"
+. "\$(dirname "\$0")/lib/openwalla-wrt-standalone-common.sh"
 sleep 0.1
 echo standalone-installed
 ''');

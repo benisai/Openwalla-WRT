@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final common = File(
-    'openwrt-setup/standalone/lib/openwalla-standalone-common.sh',
+    'openwrt-setup/standalone/lib/openwalla-wrt-standalone-common.sh',
   ).absolute.path;
   late Directory root;
   setUp(

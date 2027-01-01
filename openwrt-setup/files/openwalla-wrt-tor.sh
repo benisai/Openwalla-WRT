@@ -112,5 +112,5 @@ disable)
 	apply_rules
 	;;
 status) show_status ;;
-*) echo "Usage: openwalla-tor {configure|unconfigure|apply|disable|status}" >&2; exit 1 ;;
+*) echo "Usage: openwalla-wrt-tor {configure|unconfigure|apply|disable|status}" >&2; exit 1 ;;
 esac

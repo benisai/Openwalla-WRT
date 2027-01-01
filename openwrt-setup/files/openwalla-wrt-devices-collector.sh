@@ -9,7 +9,7 @@
 # IPv4 devices are quarantined during this same collection pass.
 # Configured DHCP host names are authoritative. Live DHCP lease names are used
 # as a fallback, and the database mirrors the current resolved name.
-# Run /usr/bin/openwalla-devices-collector --once to trigger an immediate scan
+# Run /usr/bin/openwalla-wrt-devices-collector --once to trigger an immediate scan
 # from the app or shell without waiting for the background polling interval.
 
 set -u
@@ -28,7 +28,7 @@ DEFAULT_RULE_PREFIX="openwalla_quarantine_"
 DEFAULT_STATE_FILE="/tmp/openwalla/openwalla-quarantine-known.txt"
 DEFAULT_NOTIFICATIONS_DB="/tmp/openwalla/openwalla-notifications.sqlite"
 LOG_FILE="/tmp/openwalla/openwalla-devices-collector.log"
-LOCK_DIR="/tmp/openwalla/openwalla-devices-collector.lock"
+LOCK_DIR="/tmp/openwalla/openwalla-wrt-devices-collector.lock"
 
 DB_PATH="$DEFAULT_DB"
 POLL_SECONDS="$DEFAULT_POLL_SECONDS"

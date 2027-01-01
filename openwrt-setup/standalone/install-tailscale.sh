@@ -3,10 +3,10 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Tailscale mesh VPN support"
-require_file "$FILES_DIR/openwalla-tailscale.sh"
+require_file "$FILES_DIR/openwalla-wrt-tailscale.sh"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
@@ -27,7 +27,7 @@ detect_pkg_mgr
 install_pkg_if_available tailscale || { echo 'Tailscale is unavailable from this router package feed.'; exit 1; }
 ensure_openwalla_config
 ensure_uci_section tailscale tailscale
-install_file "$FILES_DIR/openwalla-tailscale.sh" /usr/bin/openwalla-tailscale 0755
+install_file "$FILES_DIR/openwalla-wrt-tailscale.sh" /usr/bin/openwalla-wrt-tailscale 0755
 install_rpcd_acl
 
 set_uci openwalla.tailscale.advertise_lan '0'
@@ -35,6 +35,6 @@ set_uci openwalla.tailscale.lan_subnet "$(ip -o -4 route show dev br-lan 2>/dev/
 set_uci openwalla.tailscale.accept_routes '0'
 set_uci openwalla.tailscale.advertise_exit_node '0'
 uci commit openwalla
-/usr/bin/openwalla-tailscale configure
+/usr/bin/openwalla-wrt-tailscale configure
 enable_restart_service tailscale
 log 'Tailscale installed. Sign in from the Openwalla Tailscale screen.'

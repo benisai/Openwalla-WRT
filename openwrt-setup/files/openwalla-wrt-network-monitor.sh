@@ -39,7 +39,7 @@ WIREGUARD_ACTIVE_WINDOW="$DEFAULT_WIREGUARD_ACTIVE_WINDOW"
 SQLITE_BIN=""
 
 log() {
-	logger -t openwalla-network-monitor "$*"
+	logger -t openwalla-wrt-network-monitor "$*"
 }
 
 load_config() {

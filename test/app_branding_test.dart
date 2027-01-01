@@ -42,7 +42,7 @@ void main() {
   });
 
   test(
-    'display rename preserves installed app and Dart package identities',
+    'WRT uses its own native IDs while retaining the internal Dart package',
     () {
       expect(
         File('pubspec.yaml').readAsStringSync(),
@@ -50,11 +50,11 @@ void main() {
       );
       expect(
         File('android/app/build.gradle.kts').readAsStringSync(),
-        contains('applicationId = "app.openwalla.mobile"'),
+        contains('applicationId = "app.openwalla.wrt"'),
       );
       expect(
         File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(),
-        contains('PRODUCT_BUNDLE_IDENTIFIER = app.cogwheel.lucimobile;'),
+        contains('PRODUCT_BUNDLE_IDENTIFIER = app.openwalla.wrt;'),
       );
     },
   );

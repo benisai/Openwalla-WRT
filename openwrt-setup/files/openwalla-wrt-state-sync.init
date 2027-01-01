@@ -7,7 +7,7 @@ START=15
 STOP=89
 USE_PROCD=0
 
-PROG="/usr/bin/openwalla-state-sync"
+PROG="/usr/bin/openwalla-wrt-state-sync"
 
 start() {
 	[ -x "$PROG" ] || return 0

@@ -244,17 +244,17 @@ migrate_openwalla_runtime_paths() {
 	local service
 	OPENWALLA_CONFIG_CHANGED=0
 	OPENWALLA_MIGRATED_SERVICES=""
-	migrate_openwalla_runtime_path openwalla.collector.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-netify.sqlite" openwalla-netify-collector
-	migrate_openwalla_runtime_path openwalla.flow_stats.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-netify-flow-stats.sqlite" openwalla-netify-collector
-	migrate_openwalla_runtime_path openwalla.connection_flows.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-connection-flows.sqlite" openwalla-connection-flows-collector
-	migrate_openwalla_runtime_path openwalla.device_bandwidth.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-device-bandwidth.sqlite" openwalla-device-bandwidth-collector
-	migrate_openwalla_runtime_path openwalla.devices.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-devices.sqlite" openwalla-devices-collector
+	migrate_openwalla_runtime_path openwalla.collector.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-netify.sqlite" openwalla-wrt-netify-collector
+	migrate_openwalla_runtime_path openwalla.flow_stats.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-netify-flow-stats.sqlite" openwalla-wrt-netify-collector
+	migrate_openwalla_runtime_path openwalla.connection_flows.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-connection-flows.sqlite" openwalla-wrt-connection-flows-collector
+	migrate_openwalla_runtime_path openwalla.device_bandwidth.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-device-bandwidth.sqlite" openwalla-wrt-device-bandwidth-collector
+	migrate_openwalla_runtime_path openwalla.devices.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-devices.sqlite" openwalla-wrt-devices-collector
 	migrate_openwalla_runtime_path openwalla.parental.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-parental.sqlite"
-	migrate_openwalla_runtime_path openwalla.ping_monitor.output_file "$OPENWALLA_RUNTIME_DIR/openwalla-ping-monitor.txt" openwalla-network-monitor
-	migrate_openwalla_runtime_path openwalla.ping_monitor.state_file "$OPENWALLA_RUNTIME_DIR/openwalla-network-monitor.state" openwalla-network-monitor
-	migrate_openwalla_runtime_path openwalla.ping_monitor.interface_state_file "$OPENWALLA_RUNTIME_DIR/openwalla-interface-monitor.state" openwalla-network-monitor
-	migrate_openwalla_runtime_path openwalla.ping_monitor.wireguard_state_file "$OPENWALLA_RUNTIME_DIR/openwalla-wireguard-monitor.state" openwalla-network-monitor
-	migrate_openwalla_runtime_path openwalla.dns_monitor.output_file "$OPENWALLA_RUNTIME_DIR/openwalla-dns-monitor.txt" openwalla-dns-monitor
+	migrate_openwalla_runtime_path openwalla.ping_monitor.output_file "$OPENWALLA_RUNTIME_DIR/openwalla-ping-monitor.txt" openwalla-wrt-network-monitor
+	migrate_openwalla_runtime_path openwalla.ping_monitor.state_file "$OPENWALLA_RUNTIME_DIR/openwalla-network-monitor.state" openwalla-wrt-network-monitor
+	migrate_openwalla_runtime_path openwalla.ping_monitor.interface_state_file "$OPENWALLA_RUNTIME_DIR/openwalla-interface-monitor.state" openwalla-wrt-network-monitor
+	migrate_openwalla_runtime_path openwalla.ping_monitor.wireguard_state_file "$OPENWALLA_RUNTIME_DIR/openwalla-wireguard-monitor.state" openwalla-wrt-network-monitor
+	migrate_openwalla_runtime_path openwalla.dns_monitor.output_file "$OPENWALLA_RUNTIME_DIR/openwalla-dns-monitor.txt" openwalla-wrt-dns-monitor
 	migrate_openwalla_runtime_path openwalla.speedtest_monitor.output_file "$OPENWALLA_RUNTIME_DIR/openwalla-speedtest-monitor.txt"
 	migrate_openwalla_runtime_path openwalla.quarantine.state_file "$OPENWALLA_RUNTIME_DIR/openwalla-quarantine-known.txt"
 	migrate_openwalla_runtime_path openwalla.notifications.db_path "$OPENWALLA_RUNTIME_DIR/openwalla-notifications.sqlite"
@@ -281,7 +281,7 @@ ensure_uci_section() {
 }
 
 install_rpcd_acl() {
-	install_file "$RPCD_ACL" /usr/share/rpcd/acl.d/openwalla.json 0644
+	install_file "$RPCD_ACL" /usr/share/rpcd/acl.d/openwalla-wrt.json 0644
 	/etc/init.d/rpcd restart || true
 }
 
@@ -337,8 +337,8 @@ reload_cron() {
 # Every standalone installer sources this file before changing the router.
 if [ "${1:-}" = --background ]; then
 	shift
-	require_file "$FILES_DIR/openwalla-install-job.sh"
+	require_file "$FILES_DIR/openwalla-wrt-install-job.sh"
 	installer="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
-	sh "$FILES_DIR/openwalla-install-job.sh" launch "standalone-$(date +%s)-$$" sh "$installer" "$@"
+	sh "$FILES_DIR/openwalla-wrt-install-job.sh" launch "standalone-$(date +%s)-$$" sh "$installer" "$@"
 	exit "$?"
 fi

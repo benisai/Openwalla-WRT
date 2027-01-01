@@ -18,7 +18,7 @@ class EngineHarness {
     await Directory('${root.path}/config').create();
     config = await File('${root.path}/config/firewall').writeAsString('');
     engine = File(
-      'openwrt-setup/files/openwalla-device-access.sh',
+      'openwrt-setup/files/openwalla-wrt-device-access.sh',
     ).absolute.path;
     await executable('uci', r'''
 dir="$OPENWALLA_ACCESS_CONFIG_DIR"

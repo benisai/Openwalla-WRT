@@ -5,7 +5,7 @@
 set -u
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing OpenWrt Dynamic DNS support"
 

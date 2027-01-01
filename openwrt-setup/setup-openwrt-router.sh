@@ -12,13 +12,13 @@ mkdir -p "$OPENWALLA_RUNTIME_DIR"
 # Optional CLI detachment uses the same worker bundled with the mobile app.
 if [ "${1:-}" = --background ]; then
 	shift
-	job_helper="$OPENWALLA_RUNTIME_DIR/openwalla-install-job.sh"
+	job_helper="$OPENWALLA_RUNTIME_DIR/openwalla-wrt-install-job.sh"
 	job_download="$job_helper.download.$$"
 	job_base="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/${OPENWALLA_GITHUB_REPO:-benisai/Openwalla-WRT}/${OPENWALLA_GITHUB_REF:-main}/openwrt-setup}"
 	if command -v wget >/dev/null 2>&1; then
-		wget -qO "$job_download" "$job_base/files/openwalla-install-job.sh" || exit 1
+		wget -qO "$job_download" "$job_base/files/openwalla-wrt-install-job.sh" || exit 1
 	else
-		curl -fsSL "$job_base/files/openwalla-install-job.sh" -o "$job_download" || exit 1
+		curl -fsSL "$job_base/files/openwalla-wrt-install-job.sh" -o "$job_download" || exit 1
 	fi
 	chmod 700 "$job_download" && mv "$job_download" "$job_helper" || exit 1
 	setup_script="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
@@ -434,9 +434,9 @@ download_standalone_runtime() {
 	log "Preparing installer runtime in $OPENWALLA_ROOT"
 	mkdir -p "$STANDALONE_LIB_DIR"
 
-	download_file "$OPENWALLA_RAW_BASE/standalone/lib/openwalla-standalone-common.sh" \
-		"$STANDALONE_LIB_DIR/openwalla-standalone-common.sh" || exit 1
-	chmod 0755 "$STANDALONE_LIB_DIR/openwalla-standalone-common.sh"
+	download_file "$OPENWALLA_RAW_BASE/standalone/lib/openwalla-wrt-standalone-common.sh" \
+		"$STANDALONE_LIB_DIR/openwalla-wrt-standalone-common.sh" || exit 1
+	chmod 0755 "$STANDALONE_LIB_DIR/openwalla-wrt-standalone-common.sh"
 
 	for installer in $INSTALLERS; do
 		download_file "$OPENWALLA_RAW_BASE/standalone/$installer" "$STANDALONE_DIR/$installer" || exit 1
@@ -574,61 +574,61 @@ uninstall_feature() {
 		clear_openwalla_section dashboard
 		;;
 	network-monitor)
-		stop_disable_service openwalla-network-monitor
-		rm -f /usr/bin/openwalla-network-monitor /etc/init.d/openwalla-network-monitor
+		stop_disable_service openwalla-wrt-network-monitor
+		rm -f /usr/bin/openwalla-wrt-network-monitor /etc/init.d/openwalla-wrt-network-monitor
 		clear_openwalla_section ping_monitor
 		;;
 	dns)
-		stop_disable_service openwalla-dns-monitor
-		rm -f /usr/bin/openwalla-dns-monitor /etc/init.d/openwalla-dns-monitor
+		stop_disable_service openwalla-wrt-dns-monitor
+		rm -f /usr/bin/openwalla-wrt-dns-monitor /etc/init.d/openwalla-wrt-dns-monitor
 		clear_openwalla_section dns_monitor
 		;;
 	speedtest)
 		remove_cron_marker "OPENWALLA_SPEEDTEST_MONITOR"
-		rm -f /usr/bin/openwalla-speedtest-monitor
+		rm -f /usr/bin/openwalla-wrt-speedtest-monitor
 		clear_openwalla_section speedtest_monitor
 		;;
 	notifications)
-		rm -f /usr/bin/openwalla-notifications-db
+		rm -f /usr/bin/openwalla-wrt-notifications-db
 		clear_openwalla_section notifications
 		;;
 	devices)
-		stop_disable_service openwalla-devices-collector
+		stop_disable_service openwalla-wrt-devices-collector
 		remove_cron_marker "OPENWALLA_1HR_RUN"
 		remove_cron_marker "OPENWALLA_1MIN_RUN"
-		rm -f /usr/bin/Openwalla-1min-run.sh /usr/bin/openwalla-devices-ping
-		rm -f /usr/bin/openwalla-devices-collector /etc/init.d/openwalla-devices-collector /usr/share/openwalla/openwalla-mac-vendors.txt /usr/bin/Openwalla-1hr-run.sh
+		rm -f /usr/bin/openwalla-wrt-1min-run.sh /usr/bin/openwalla-wrt-devices-ping
+		rm -f /usr/bin/openwalla-wrt-devices-collector /etc/init.d/openwalla-wrt-devices-collector /usr/share/openwalla/openwalla-mac-vendors.txt /usr/bin/openwalla-wrt-1hr-run.sh
 		clear_openwalla_section devices
 		;;
 	bandwidth)
-		stop_disable_service openwalla-device-bandwidth-collector
-		rm -f /usr/bin/openwalla-device-bandwidth-collector /usr/bin/openwalla-device-traffic-summary /etc/init.d/openwalla-device-bandwidth-collector
+		stop_disable_service openwalla-wrt-device-bandwidth-collector
+		rm -f /usr/bin/openwalla-wrt-device-bandwidth-collector /usr/bin/openwalla-wrt-device-traffic-summary /etc/init.d/openwalla-wrt-device-bandwidth-collector
 		clear_openwalla_section device_bandwidth
 		;;
 	device-speed)
-		rm -f /usr/bin/openwalla-device-traffic-summary
+		rm -f /usr/bin/openwalla-wrt-device-traffic-summary
 		;;
 	blocking)
 		remove_cron_marker "OPENWALLA_PATERNAL_PAUSE"
-		rm -f /usr/bin/openwalla-paternal-pause
+		rm -f /usr/bin/openwalla-wrt-paternal-pause
 		uci -q delete openwalla.features.quarantine >/dev/null 2>&1 || true
 		;;
 	scheduler)
 		remove_cron_marker "OPENWALLA_SCHEDULER"
-		rm -f /usr/bin/openwalla-scheduler /usr/bin/openwalla-parental
+		rm -f /usr/bin/openwalla-wrt-scheduler /usr/bin/openwalla-wrt-parental
 		clear_openwalla_section scheduler
 		clear_openwalla_section parental
 		uci -q delete openwalla.features.scheduler >/dev/null 2>&1 || true
 		;;
 	conntrack)
-		stop_disable_service openwalla-connection-flows-collector
-		rm -f /usr/bin/openwalla-connection-flow-collector /etc/init.d/openwalla-connection-flows-collector
+		stop_disable_service openwalla-wrt-connection-flows-collector
+		rm -f /usr/bin/openwalla-wrt-connection-flow-collector /etc/init.d/openwalla-wrt-connection-flows-collector
 		clear_openwalla_section connection_flows
 		;;
 	netify)
-		stop_disable_service openwalla-netify-collector
+		stop_disable_service openwalla-wrt-netify-collector
 		remove_cron_marker "OPENWALLA_NETIFY_PRUNE"
-		rm -f /usr/bin/openwalla-netify-collector /etc/init.d/openwalla-netify-collector
+		rm -f /usr/bin/openwalla-wrt-netify-collector /etc/init.d/openwalla-wrt-netify-collector
 		clear_openwalla_section collector
 		clear_openwalla_section flow_stats
 		uci -q delete openwalla.features.netify >/dev/null 2>&1 || true
@@ -640,8 +640,8 @@ uninstall_feature() {
 		uci -q delete openwalla.features.quarantine >/dev/null 2>&1 || true
 		;;
 	state-sync)
-		stop_disable_service openwalla-state-sync
-		rm -f /usr/bin/openwalla-state-sync /etc/init.d/openwalla-state-sync
+		stop_disable_service openwalla-wrt-state-sync
+		rm -f /usr/bin/openwalla-wrt-state-sync /etc/init.d/openwalla-wrt-state-sync
 		clear_openwalla_section state_backup
 		;;
 	wireguard)
@@ -651,12 +651,12 @@ uninstall_feature() {
 		remove_pkg_if_installed wireguard-tools
 		;;
 	adblock)
-		if [ -x /usr/bin/openwalla-adblock-reports ]; then
-			/usr/bin/openwalla-adblock-reports configure 0 || return 1
+		if [ -x /usr/bin/openwalla-wrt-adblock-reports ]; then
+			/usr/bin/openwalla-wrt-adblock-reports configure 0 || return 1
 		fi
-		stop_disable_service openwalla-adblock-reports
-		rm -f /usr/libexec/openwalla-adblock-dnsmasq.sh /usr/libexec/openwalla-adblock-dnsmasq.awk
-		rm -f /usr/bin/openwalla-adblock-reports /usr/libexec/openwalla-adblock-reports.awk /etc/init.d/openwalla-adblock-reports
+		stop_disable_service openwalla-wrt-adblock-reports
+		rm -f /usr/libexec/openwalla-wrt-adblock-dnsmasq.sh /usr/libexec/openwalla-wrt-adblock-dnsmasq.awk
+		rm -f /usr/bin/openwalla-wrt-adblock-reports /usr/libexec/openwalla-wrt-adblock-reports.awk /etc/init.d/openwalla-wrt-adblock-reports
 		stop_disable_service adblock
 		uci -q delete openwalla.features.adblock >/dev/null 2>&1 || true
 		remove_pkg_if_installed luci-app-adblock
@@ -690,7 +690,7 @@ uninstall_feature() {
 		;;
 	tailscale)
 		stop_disable_service tailscale
-		rm -f /usr/bin/openwalla-tailscale
+		rm -f /usr/bin/openwalla-wrt-tailscale
 		clear_openwalla_section tailscale
 		uci -q delete network.tailscale >/dev/null 2>&1 || true
 		uci -q delete firewall.tailscale >/dev/null 2>&1 || true
@@ -707,10 +707,10 @@ uninstall_feature() {
 		remove_pkg_if_installed mwan3
 		;;
 	tor)
-		[ -x /usr/bin/openwalla-tor ] && /usr/bin/openwalla-tor disable >/dev/null 2>&1 || true
-		[ -x /usr/bin/openwalla-tor ] && /usr/bin/openwalla-tor unconfigure >/dev/null 2>&1 || true
+		[ -x /usr/bin/openwalla-wrt-tor ] && /usr/bin/openwalla-wrt-tor disable >/dev/null 2>&1 || true
+		[ -x /usr/bin/openwalla-wrt-tor ] && /usr/bin/openwalla-wrt-tor unconfigure >/dev/null 2>&1 || true
 		stop_disable_service tor
-		rm -f /usr/bin/openwalla-tor
+		rm -f /usr/bin/openwalla-wrt-tor
 		clear_openwalla_section tor
 		uci -q delete openwalla.features.tor >/dev/null 2>&1 || true
 		remove_pkg_if_installed tor-geoip

@@ -11,7 +11,7 @@ mkdir -p /tmp/openwalla
 
 MARKER="# OPENWALLA_STATE_SYNC"
 CRON_PATH="/etc/crontabs/root"
-STATE_TS_FILE="/tmp/openwalla/openwalla-state-sync.last"
+STATE_TS_FILE="/tmp/openwalla/openwalla-wrt-state-sync.last"
 
 uci_get() {
 	uci -q get "$1" 2>/dev/null || true
@@ -200,10 +200,10 @@ save_runtime_logs() {
 		/tmp/openwalla/openwalla-connection-flows-collector.log \
 		/tmp/openwalla/openwalla-devices-collector.log \
 		/tmp/openwalla/openwalla-device-bandwidth-collector.log \
-		/tmp/openwalla/openwalla-dns-monitor.last.log \
-		/tmp/openwalla/openwalla-paternal-pause.last.log \
-		/tmp/openwalla/openwalla-network-monitor.last.log \
-		/tmp/openwalla/openwalla-speedtest-monitor.last.log
+		/tmp/openwalla/openwalla-wrt-dns-monitor.last.log \
+		/tmp/openwalla/openwalla-wrt-paternal-pause.last.log \
+		/tmp/openwalla/openwalla-wrt-network-monitor.last.log \
+		/tmp/openwalla/openwalla-wrt-speedtest-monitor.last.log
 	do
 		[ -f "$f" ] || continue
 		cp -f "$f" "$dst/" 2>/dev/null || true
@@ -221,7 +221,7 @@ file_mtime_epoch() {
 read_last_backup_epoch() {
 	local state_dir="$1"
 	local last newest file mtime
-	last="$(cat "$STATE_TS_FILE" 2>/dev/null || cat "$state_dir/openwalla-state-sync.last" 2>/dev/null || echo 0)"
+	last="$(cat "$STATE_TS_FILE" 2>/dev/null || cat "$state_dir/openwalla-wrt-state-sync.last" 2>/dev/null || echo 0)"
 	case "$last" in
 	''|*[!0-9]*) last=0 ;;
 	esac
@@ -299,7 +299,7 @@ restore_runtime_logs() {
 	local state_dir="$1"
 	local src="$state_dir/tmp"
 	[ -d "$src" ] || return 0
-	for f in "$src"/openwalla-*.log "$src"/openwalla-speedtest-monitor.last.log; do
+	for f in "$src"/openwalla-*.log "$src"/openwalla-wrt-speedtest-monitor.last.log; do
 		[ -f "$f" ] || continue
 		cp -f "$f" "/tmp/openwalla/$(basename "$f")" 2>/dev/null || true
 	done
@@ -361,7 +361,7 @@ save_state() {
 	save_vnstat_dir "$state_dir"
 	save_runtime_logs "$state_dir"
 	date +%s >"$STATE_TS_FILE" 2>/dev/null || true
-	save_copy "$STATE_TS_FILE" "$state_dir/openwalla-state-sync.last"
+	save_copy "$STATE_TS_FILE" "$state_dir/openwalla-wrt-state-sync.last"
 }
 
 restore_state() {
@@ -396,7 +396,7 @@ restore_state() {
 	restore_copy "$state_dir/openwalla-quarantine-known.txt" "$quarantine_state_file"
 	restore_copy "$state_dir/openwalla.config" "/etc/config/openwalla"
 	normalize_runtime_config_paths
-	restore_copy "$state_dir/openwalla-state-sync.last" "$STATE_TS_FILE"
+	restore_copy "$state_dir/openwalla-wrt-state-sync.last" "$STATE_TS_FILE"
 	restore_vnstat_dir "$state_dir"
 	restore_runtime_logs "$state_dir"
 }
@@ -420,10 +420,10 @@ print_status() {
 	fi
 	cron_line="$(grep "$MARKER" "$CRON_PATH" 2>/dev/null | tail -n 1 || true)"
 	service_enabled="0"
-	[ -e /etc/rc.d/S*openwalla-state-sync ] && service_enabled="1"
+	[ -e /etc/rc.d/S*openwalla-wrt-state-sync ] && service_enabled="1"
 	service_running="0"
-	/etc/init.d/openwalla-state-sync enabled >/dev/null 2>&1 && service_enabled="1"
-	/etc/init.d/openwalla-state-sync status >/dev/null 2>&1 && service_running="1"
+	/etc/init.d/openwalla-wrt-state-sync enabled >/dev/null 2>&1 && service_enabled="1"
+	/etc/init.d/openwalla-wrt-state-sync status >/dev/null 2>&1 && service_running="1"
 	printf "installed|1\n"
 	printf "state_dir|%s\n" "$state_dir"
 	printf "backup_time_min|%s\n" "$interval"
@@ -464,7 +464,7 @@ print_debug() {
 build_cron_line() {
 	local interval cmd
 	interval="$(read_backup_time_min)"
-	cmd="/usr/bin/openwalla-state-sync save"
+	cmd="/usr/bin/openwalla-wrt-state-sync save"
 
 	if [ "$interval" -lt 60 ]; then
 		echo "*/$interval * * * * $cmd $MARKER"
@@ -488,7 +488,7 @@ build_cron_line() {
 		return
 	fi
 
-	echo "*/10 * * * * /usr/bin/openwalla-state-sync save-if-due $MARKER"
+	echo "*/10 * * * * /usr/bin/openwalla-wrt-state-sync save-if-due $MARKER"
 }
 
 sync_cron() {

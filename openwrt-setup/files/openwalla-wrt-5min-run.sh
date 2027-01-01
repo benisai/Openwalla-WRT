@@ -47,13 +47,13 @@ check_netify() {
 	case "$limit" in ''|*[!0-9]*) limit=25 ;; esac
 	[ "$limit" -ge 1 ] && [ "$limit" -le 100 ] || limit=25
 	local_collector=0
-	if [ "$enabled" = 1 ] && [ "$mode" != external ] && [ -x "$INIT_DIR/openwalla-netify-collector" ]; then
+	if [ "$enabled" = 1 ] && [ "$mode" != external ] && [ -x "$INIT_DIR/openwalla-wrt-netify-collector" ]; then
 		local_collector=1
 	fi
 	netify_pids="$(service_pids netifyd)" || { echo '[openwalla-5min] Cannot query Netify service; skipping.'; return 1; }
 	collector_pids=''
 	if [ "$local_collector" = 1 ]; then
-		collector_pids="$(service_pids openwalla-netify-collector)" || return 1
+		collector_pids="$(service_pids openwalla-wrt-netify-collector)" || return 1
 	fi
 	total="$(awk '/^MemTotal:/ {print $2; exit}' "$PROC_DIR/meminfo")" || return 1
 	case "$total" in ''|*[!0-9]*|0) echo '[openwalla-5min] Cannot read total memory; skipping.'; return 1 ;; esac
@@ -63,16 +63,16 @@ check_netify() {
 	if [ -z "$netify_pids" ] || awk -v n="$netify_kb" -v c="$collector_kb" -v t="$total" -v l="$limit" 'BEGIN {exit !(n*100>t*l || c*100>t*l)}'; then
 		echo '[openwalla-5min] Recovering Netify and collector: missing Netify or high memory.'
 		if [ "$local_collector" = 1 ]; then
-			"$INIT_DIR/openwalla-netify-collector" stop || return 1
+			"$INIT_DIR/openwalla-wrt-netify-collector" stop || return 1
 		fi
 		# Stop the consumer before its stream source. Reconnect only after restart succeeds.
 		"$INIT_DIR/netifyd" restart || return 1
 		if [ "$local_collector" = 1 ]; then
-			"$INIT_DIR/openwalla-netify-collector" start || return 1
+			"$INIT_DIR/openwalla-wrt-netify-collector" start || return 1
 		fi
 	elif [ "$local_collector" = 1 ] && [ -z "$collector_pids" ]; then
 		echo '[openwalla-5min] Starting missing collector; Netify is healthy.'
-		"$INIT_DIR/openwalla-netify-collector" start || return 1
+		"$INIT_DIR/openwalla-wrt-netify-collector" start || return 1
 	fi
 }
 
@@ -83,7 +83,7 @@ install_cron() {
 	touch "$CRON_PATH" || return 1
 	tmp="$(mktemp "$RUNTIME_DIR/.openwalla-5min-cron.XXXXXX")" || return 1
 	grep -v 'OPENWALLA_5MIN_RUN' "$CRON_PATH" >"$tmp" || true
-	echo '*/5 * * * * mkdir -p /tmp/openwalla; /usr/bin/Openwalla-5min-run.sh run >/tmp/openwalla/openwalla-5min-run.last.log 2>&1 # OPENWALLA_5MIN_RUN' >>"$tmp"
+	echo '*/5 * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-5min-run.sh run >/tmp/openwalla/openwalla-5min-run.last.log 2>&1 # OPENWALLA_5MIN_RUN' >>"$tmp"
 	cp "$tmp" "$CRON_PATH" || { rm -f "$tmp"; return 1; }
 	rm -f "$tmp"
 	"$INIT_DIR/cron" reload >/dev/null 2>&1 || \

@@ -6,19 +6,19 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwrt AdBlock support"
 
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
-require_file "$FILES_DIR/Openwalla-5min-run.sh"
-require_file "$FILES_DIR/Openwalla-1min-run.sh"
-require_file "$FILES_DIR/openwalla-adblock-reports.sh"
-require_file "$FILES_DIR/openwalla-adblock-reports.awk"
-require_file "$FILES_DIR/openwalla-adblock-dnsmasq.sh"
-require_file "$FILES_DIR/openwalla-adblock-dnsmasq.awk"
-require_file "$FILES_DIR/openwalla-adblock-reports.init"
+require_file "$FILES_DIR/openwalla-wrt-5min-run.sh"
+require_file "$FILES_DIR/openwalla-wrt-1min-run.sh"
+require_file "$FILES_DIR/openwalla-wrt-adblock-reports.sh"
+require_file "$FILES_DIR/openwalla-wrt-adblock-reports.awk"
+require_file "$FILES_DIR/openwalla-wrt-adblock-dnsmasq.sh"
+require_file "$FILES_DIR/openwalla-wrt-adblock-dnsmasq.awk"
+require_file "$FILES_DIR/openwalla-wrt-adblock-reports.init"
 
 update_package_feeds
 install_pkg_if_available "adblock"
@@ -39,18 +39,18 @@ set_uci_default openwalla.adblock_reports.interval_seconds 60
 set_uci_default openwalla.adblock_reports.backend tcpdump
 set_uci_default openwalla.adblock_reports.max_snapshot_mb 16
 install_rpcd_acl
-if [ -x /etc/init.d/openwalla-adblock-reports ]; then
-	/etc/init.d/openwalla-adblock-reports stop || exit 1
+if [ -x /etc/init.d/openwalla-wrt-adblock-reports ]; then
+	/etc/init.d/openwalla-wrt-adblock-reports stop || exit 1
 fi
-install_file "$FILES_DIR/openwalla-adblock-reports.sh" /usr/bin/openwalla-adblock-reports 0755
-install_file "$FILES_DIR/openwalla-adblock-reports.awk" /usr/libexec/openwalla-adblock-reports.awk 0644
-install_file "$FILES_DIR/openwalla-adblock-dnsmasq.sh" /usr/libexec/openwalla-adblock-dnsmasq.sh 0644
-install_file "$FILES_DIR/openwalla-adblock-dnsmasq.awk" /usr/libexec/openwalla-adblock-dnsmasq.awk 0644
-install_file "$FILES_DIR/openwalla-adblock-reports.init" /etc/init.d/openwalla-adblock-reports 0755
-install_file "$FILES_DIR/Openwalla-5min-run.sh" /usr/bin/Openwalla-5min-run.sh 0755
-install_file "$FILES_DIR/Openwalla-1min-run.sh" /usr/bin/Openwalla-1min-run.sh 0755
-/usr/bin/Openwalla-5min-run.sh install-cron || exit 1
-/usr/bin/Openwalla-1min-run.sh install-cron || exit 1
+install_file "$FILES_DIR/openwalla-wrt-adblock-reports.sh" /usr/bin/openwalla-wrt-adblock-reports 0755
+install_file "$FILES_DIR/openwalla-wrt-adblock-reports.awk" /usr/libexec/openwalla-wrt-adblock-reports.awk 0644
+install_file "$FILES_DIR/openwalla-wrt-adblock-dnsmasq.sh" /usr/libexec/openwalla-wrt-adblock-dnsmasq.sh 0644
+install_file "$FILES_DIR/openwalla-wrt-adblock-dnsmasq.awk" /usr/libexec/openwalla-wrt-adblock-dnsmasq.awk 0644
+install_file "$FILES_DIR/openwalla-wrt-adblock-reports.init" /etc/init.d/openwalla-wrt-adblock-reports 0755
+install_file "$FILES_DIR/openwalla-wrt-5min-run.sh" /usr/bin/openwalla-wrt-5min-run.sh 0755
+install_file "$FILES_DIR/openwalla-wrt-1min-run.sh" /usr/bin/openwalla-wrt-1min-run.sh 0755
+/usr/bin/openwalla-wrt-5min-run.sh install-cron || exit 1
+/usr/bin/openwalla-wrt-1min-run.sh install-cron || exit 1
 
 uci -q get adblock.global >/dev/null 2>&1 || uci set adblock.global="adblock"
 set_uci openwalla.features.adblock "1"
@@ -61,8 +61,8 @@ uci commit openwalla
 uci commit adblock
 
 enable_restart_service adblock
-/usr/bin/openwalla-adblock-reports init-db || exit 1
-/usr/bin/openwalla-adblock-reports configure "$(uci -q get openwalla.adblock_reports.enabled)" || exit 1
+/usr/bin/openwalla-wrt-adblock-reports init-db || exit 1
+/usr/bin/openwalla-wrt-adblock-reports configure "$(uci -q get openwalla.adblock_reports.enabled)" || exit 1
 # Capture paths belong to AdBlock, including user-configured directories under /tmp/openwalla.
 
 log "AdBlock support installed."

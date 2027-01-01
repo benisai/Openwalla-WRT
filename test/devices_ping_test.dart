@@ -7,10 +7,10 @@ void main() {
   late String db;
   late Map<String, String> environment;
   final pingScript = File(
-    'openwrt-setup/files/openwalla-devices-ping.sh',
+    'openwrt-setup/files/openwalla-wrt-devices-ping.sh',
   ).absolute.path;
   final runner = File(
-    'openwrt-setup/files/Openwalla-1min-run.sh',
+    'openwrt-setup/files/openwalla-wrt-1min-run.sh',
   ).absolute.path;
 
   Future<void> executable(String name, String body) async {
@@ -159,7 +159,7 @@ INSERT INTO devices(mac,ip,hidden) VALUES
     'overlapping scans skip and missing databases are not created',
     () async {
       await Directory(
-        '${root.path}/run/openwalla-devices-ping.lock',
+        '${root.path}/run/openwalla-wrt-devices-ping.lock',
       ).create(recursive: true);
       expect((await scan()).stdout, contains('already running'));
       await File(db).delete();
@@ -191,15 +191,15 @@ INSERT INTO devices(mac,ip,hidden) VALUES
 
   test('component updates add ping helpers only for installed collectors', () {
     final source = File(
-      'openwrt-setup/openwalla-components.sh',
+      'openwrt-setup/openwalla-wrt-components.sh',
     ).readAsStringSync();
     expect(
       source,
       contains(
-        'files/openwalla-device-access.sh|files/Openwalla-1min-run.sh|files/openwalla-devices-ping.sh)\n\t\t\t[ -x /usr/bin/openwalla-devices-collector ] || return 0',
+        'files/openwalla-wrt-device-access.sh|files/openwalla-wrt-1min-run.sh|files/openwalla-wrt-devices-ping.sh)\n\t\t\t[ -x /usr/bin/openwalla-wrt-devices-collector ] || return 0',
       ),
     );
-    expect(source, contains('/usr/bin/Openwalla-1min-run.sh install-cron'));
+    expect(source, contains('/usr/bin/openwalla-wrt-1min-run.sh install-cron'));
   });
 
   test(

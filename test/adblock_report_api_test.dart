@@ -50,7 +50,7 @@ class _Api implements IApiService {
     calls.add('$object.$method');
     if (object == 'file') {
       expect(method, 'exec');
-      if (params?['command'] == '/usr/bin/openwalla-adblock-reports') {
+      if (params?['command'] == '/usr/bin/openwalla-wrt-adblock-reports') {
         final args = params?['params'] as List;
         helperArgs.add(args);
         if (args.first == 'query') {
@@ -242,7 +242,7 @@ void main() {
       expect(api.writes.single['adb_enabled'], '1');
       expect(
         api.commands.last,
-        contains('openwalla-adblock-reports configure 1'),
+        contains('openwalla-wrt-adblock-reports configure 1'),
       );
       expect(api.commands.join(), isNot(contains('tcpdump')));
       expect(api.calls, contains('uci.commit'));
@@ -260,7 +260,7 @@ void main() {
       expect(api.writes.single['adb_enabled'], '1');
       expect(
         api.commands.last,
-        contains('if [ -x /usr/bin/openwalla-adblock-reports ]'),
+        contains('if [ -x /usr/bin/openwalla-wrt-adblock-reports ]'),
       );
       expect(api.commands.last, contains('configure 0'));
     },

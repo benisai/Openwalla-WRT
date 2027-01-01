@@ -6,11 +6,11 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwalla speedtest monitor"
 
-require_file "$FILES_DIR/openwalla-speedtest-monitor.sh"
+require_file "$FILES_DIR/openwalla-wrt-speedtest-monitor.sh"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
@@ -20,7 +20,7 @@ install_first_available_pkg "speedtest" speedtestcpp python3-speedtest-cli
 ensure_openwalla_config
 ensure_uci_section speedtest_monitor speedtest
 
-install_file "$FILES_DIR/openwalla-speedtest-monitor.sh" /usr/bin/openwalla-speedtest-monitor 0755
+install_file "$FILES_DIR/openwalla-wrt-speedtest-monitor.sh" /usr/bin/openwalla-wrt-speedtest-monitor 0755
 install_rpcd_acl
 
 set_uci_default openwalla.speedtest_monitor.enabled "1"
@@ -32,7 +32,7 @@ set_uci_default openwalla.speedtest_monitor.output_file "/tmp/openwalla/openwall
 set_uci_default openwalla.speedtest_monitor.max_lines "365"
 uci commit openwalla
 
-/usr/bin/openwalla-speedtest-monitor --init-file || true
+/usr/bin/openwalla-wrt-speedtest-monitor --init-file || true
 
 SPEEDTEST_MARKER="# OPENWALLA_SPEEDTEST_MONITOR"
 CRON_PATH="/etc/crontabs/root"
@@ -50,7 +50,7 @@ else
 	: >"$TMP_CRON"
 fi
 if [ "$ENABLED" = "1" ]; then
-	echo "$MINUTE $HOUR * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-speedtest-monitor --scheduled >/tmp/openwalla/openwalla-speedtest-monitor.last.log 2>&1 $SPEEDTEST_MARKER" >>"$TMP_CRON"
+	echo "$MINUTE $HOUR * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-speedtest-monitor --scheduled >/tmp/openwalla/openwalla-wrt-speedtest-monitor.last.log 2>&1 $SPEEDTEST_MARKER" >>"$TMP_CRON"
 fi
 cp "$TMP_CRON" "$CRON_PATH"
 rm -f "$TMP_CRON"

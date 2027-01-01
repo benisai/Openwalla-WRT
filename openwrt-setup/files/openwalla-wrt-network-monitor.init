@@ -7,7 +7,7 @@ START=96
 STOP=10
 USE_PROCD=1
 
-PROG="/usr/bin/openwalla-network-monitor"
+PROG="/usr/bin/openwalla-wrt-network-monitor"
 
 start_service() {
 	local enabled

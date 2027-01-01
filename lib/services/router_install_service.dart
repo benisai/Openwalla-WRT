@@ -32,7 +32,7 @@ class RouterInstallService {
   final Future<String> Function()? loadWorker;
   final Duration pollInterval;
   final int retryLimit;
-  static const workerPath = '/tmp/openwalla/openwalla-install-job.sh';
+  static const workerPath = '/tmp/openwalla/openwalla-wrt-install-job.sh';
 
   Future<SshCommandResult> _request(String command, {String? stdin}) =>
       execute(command, stdin: stdin).timeout(const Duration(seconds: 25));
@@ -84,7 +84,7 @@ class RouterInstallService {
     final worker =
         await (loadWorker?.call() ??
             rootBundle.loadString(
-              'openwrt-setup/files/openwalla-install-job.sh',
+              'openwrt-setup/files/openwalla-wrt-install-job.sh',
             ));
     final delimiter = 'OPENWALLA_WORKER_$id';
     if (worker.split('\n').contains(delimiter)) {

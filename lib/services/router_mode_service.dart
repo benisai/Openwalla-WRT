@@ -86,7 +86,7 @@ class RouterModeService {
   Future<String> _exec(String address, String auth, List<String> args) async {
     final data = rpcDataMap(
       await _call(address, auth, 'file', 'exec', {
-        'command': '/usr/bin/openwalla-router-mode',
+        'command': '/usr/bin/openwalla-wrt-router-mode',
         'params': args,
       }),
     );

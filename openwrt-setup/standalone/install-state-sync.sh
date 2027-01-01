@@ -6,20 +6,20 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwalla state sync"
 
-require_file "$FILES_DIR/openwalla-state-sync.sh"
-require_file "$FILES_DIR/openwalla-state-sync.init"
+require_file "$FILES_DIR/openwalla-wrt-state-sync.sh"
+require_file "$FILES_DIR/openwalla-wrt-state-sync.init"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
 ensure_openwalla_config
 ensure_uci_section state_backup state_backup
 
-install_file "$FILES_DIR/openwalla-state-sync.sh" /usr/bin/openwalla-state-sync 0755
-install_file "$FILES_DIR/openwalla-state-sync.init" /etc/init.d/openwalla-state-sync 0755
+install_file "$FILES_DIR/openwalla-wrt-state-sync.sh" /usr/bin/openwalla-wrt-state-sync 0755
+install_file "$FILES_DIR/openwalla-wrt-state-sync.init" /etc/init.d/openwalla-wrt-state-sync 0755
 install_rpcd_acl
 
 set_uci_default openwalla.state_backup.backup_time "720"
@@ -29,19 +29,19 @@ uci commit openwalla
 # Preserve the current runtime state before restarting the sync service. A
 # restore here can overwrite newer /tmp data with an older checkpoint during
 # a routine reinstall; boot-time restore remains handled by the init service.
-/usr/bin/openwalla-state-sync save || true
-/usr/bin/openwalla-state-sync sync-cron || true
+/usr/bin/openwalla-wrt-state-sync save || true
+/usr/bin/openwalla-wrt-state-sync sync-cron || true
 
 if [ -f /etc/rc.local ]; then
-	if ! grep -q '/usr/bin/openwalla-state-sync restore' /etc/rc.local 2>/dev/null; then
+	if ! grep -q '/usr/bin/openwalla-wrt-state-sync restore' /etc/rc.local 2>/dev/null; then
 		RC_TMP="/tmp/openwalla/.openwalla_rc_local.$$"
 		awk '
 			BEGIN { added=0 }
-			/^exit 0$/ && !added { print "/usr/bin/openwalla-state-sync restore"; added=1 }
+			/^exit 0$/ && !added { print "/usr/bin/openwalla-wrt-state-sync restore"; added=1 }
 			{ print }
 			END {
 				if (!added) {
-					print "/usr/bin/openwalla-state-sync restore"
+					print "/usr/bin/openwalla-wrt-state-sync restore"
 					print "exit 0"
 				}
 			}
@@ -51,12 +51,12 @@ if [ -f /etc/rc.local ]; then
 	fi
 else
 	cat <<'EOF' >/etc/rc.local
-/usr/bin/openwalla-state-sync restore
+/usr/bin/openwalla-wrt-state-sync restore
 exit 0
 EOF
 fi
 chmod +x /etc/rc.local
 
-enable_restart_service openwalla-state-sync
+enable_restart_service openwalla-wrt-state-sync
 
 log "State sync installed."

@@ -6,13 +6,13 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwalla Netify support"
 
-require_file "$FILES_DIR/openwalla-netify-collector.sh"
-require_file "$FILES_DIR/openwalla-netify-collector.init"
-require_file "$FILES_DIR/Openwalla-5min-run.sh"
+require_file "$FILES_DIR/openwalla-wrt-netify-collector.sh"
+require_file "$FILES_DIR/openwalla-wrt-netify-collector.init"
+require_file "$FILES_DIR/openwalla-wrt-5min-run.sh"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
@@ -27,12 +27,12 @@ ensure_uci_section flow_stats flow_stats
 ensure_uci_section features ui
 
 # Pause writes while deploying and initializing the collector.
-if [ -x /etc/init.d/openwalla-netify-collector ]; then
-	/etc/init.d/openwalla-netify-collector stop || exit 1
+if [ -x /etc/init.d/openwalla-wrt-netify-collector ]; then
+	/etc/init.d/openwalla-wrt-netify-collector stop || exit 1
 fi
-install_file "$FILES_DIR/openwalla-netify-collector.sh" /usr/bin/openwalla-netify-collector 0755
-install_file "$FILES_DIR/openwalla-netify-collector.init" /etc/init.d/openwalla-netify-collector 0755
-install_file "$FILES_DIR/Openwalla-5min-run.sh" /usr/bin/Openwalla-5min-run.sh 0755
+install_file "$FILES_DIR/openwalla-wrt-netify-collector.sh" /usr/bin/openwalla-wrt-netify-collector 0755
+install_file "$FILES_DIR/openwalla-wrt-netify-collector.init" /etc/init.d/openwalla-wrt-netify-collector 0755
+install_file "$FILES_DIR/openwalla-wrt-5min-run.sh" /usr/bin/openwalla-wrt-5min-run.sh 0755
 install_rpcd_acl
 
 set_uci openwalla.features.netify "1"
@@ -73,12 +73,12 @@ if [ -f "$NETIFYD_CONF" ]; then
 	log "Updated netifyd listen_address[0] to $NETIFY_LISTEN"
 fi
 
-if ! /usr/bin/openwalla-netify-collector --init-db; then
+if ! /usr/bin/openwalla-wrt-netify-collector --init-db; then
 	log "Netify database initialization failed. Check the collector log; a fresh column-based database is required."
 	exit 1
 fi
-/usr/bin/openwalla-netify-collector --install-prune-cron || true
-/usr/bin/Openwalla-5min-run.sh install-cron || true
+/usr/bin/openwalla-wrt-netify-collector --install-prune-cron || true
+/usr/bin/openwalla-wrt-5min-run.sh install-cron || true
 
 if ! have_cmd nc; then
 	log "WARNING: nc command not found; netify collector will not ingest flows."
@@ -89,9 +89,9 @@ fi
 
 enable_restart_service netifyd
 if [ "$COLLECTOR_MODE" = "external" ]; then
-	/etc/init.d/openwalla-netify-collector stop >/dev/null 2>&1 || true
+	/etc/init.d/openwalla-wrt-netify-collector stop >/dev/null 2>&1 || true
 else
-	enable_restart_service openwalla-netify-collector
+	enable_restart_service openwalla-wrt-netify-collector
 fi
 
 log "Netify support installed."

@@ -7,12 +7,12 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
-. "$SCRIPT_DIR/lib/openwalla-standalone-common.sh"
+. "$SCRIPT_DIR/lib/openwalla-wrt-standalone-common.sh"
 
 log "Installing Openwalla scheduler"
 
-require_file "$FILES_DIR/openwalla-scheduler.sh"
-require_file "$FILES_DIR/openwalla-parental.sh"
+require_file "$FILES_DIR/openwalla-wrt-scheduler.sh"
+require_file "$FILES_DIR/openwalla-wrt-parental.sh"
 require_file "$FILES_DIR/openwalla.config"
 require_file "$RPCD_ACL"
 
@@ -23,8 +23,8 @@ ensure_openwalla_config
 ensure_uci_section features ui
 ensure_uci_section scheduler scheduler
 
-install_file "$FILES_DIR/openwalla-scheduler.sh" /usr/bin/openwalla-scheduler 0755
-install_file "$FILES_DIR/openwalla-parental.sh" /usr/bin/openwalla-parental 0755
+install_file "$FILES_DIR/openwalla-wrt-scheduler.sh" /usr/bin/openwalla-wrt-scheduler 0755
+install_file "$FILES_DIR/openwalla-wrt-parental.sh" /usr/bin/openwalla-wrt-parental 0755
 install_rpcd_acl
 
 set_uci openwalla.features.scheduler "1"
@@ -34,8 +34,8 @@ ensure_uci_section parental parental
 set_uci openwalla.parental.db_path "/tmp/openwalla/openwalla-parental.sqlite"
 uci commit openwalla
 
-/usr/bin/openwalla-scheduler --init-db || true
-/usr/bin/openwalla-parental --init-db || true
+/usr/bin/openwalla-wrt-scheduler --init-db || true
+/usr/bin/openwalla-wrt-parental --init-db || true
 
 SCHEDULER_MARKER="# OPENWALLA_SCHEDULER"
 CRON_PATH="/etc/crontabs/root"
@@ -45,8 +45,8 @@ if [ -f "$CRON_PATH" ]; then
 else
 	: >"$TMP_CRON"
 fi
-echo "* * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-scheduler apply >/tmp/openwalla/openwalla-scheduler.last.log 2>&1 $SCHEDULER_MARKER" >>"$TMP_CRON"
-echo "* * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-parental apply >/tmp/openwalla/openwalla-parental.last.log 2>&1 $SCHEDULER_MARKER" >>"$TMP_CRON"
+echo "* * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-scheduler apply >/tmp/openwalla/openwalla-wrt-scheduler.last.log 2>&1 $SCHEDULER_MARKER" >>"$TMP_CRON"
+echo "* * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-parental apply >/tmp/openwalla/openwalla-wrt-parental.last.log 2>&1 $SCHEDULER_MARKER" >>"$TMP_CRON"
 cp "$TMP_CRON" "$CRON_PATH"
 rm -f "$TMP_CRON"
 reload_cron

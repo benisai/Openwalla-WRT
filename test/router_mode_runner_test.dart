@@ -10,7 +10,7 @@ void main() {
   late String originalNetwork;
   late String originalDhcp;
   final helper = File(
-    'openwrt-setup/files/openwalla-router-mode.sh',
+    'openwrt-setup/files/openwalla-wrt-router-mode.sh',
   ).absolute.path;
   const id = '11111111-2222-4333-8444-555555555555';
   const nextId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';

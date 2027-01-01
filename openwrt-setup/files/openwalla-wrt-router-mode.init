@@ -2,7 +2,7 @@
 START=18
 STOP=89
 USE_PROCD=1
-PROG=/usr/bin/openwalla-router-mode
+PROG=/usr/bin/openwalla-wrt-router-mode
 
 boot() {
 	# Persistent pending changes are restored BEFORE normal networking starts.

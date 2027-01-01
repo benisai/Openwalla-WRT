@@ -59,7 +59,7 @@ void main() {
 
     test('router monitor distinguishes AP, STA, and Ethernet devices', () {
       final source = File(
-        'openwrt-setup/files/openwalla-network-monitor.sh',
+        'openwrt-setup/files/openwalla-wrt-network-monitor.sh',
       ).readAsStringSync();
       final function = source.substring(
         source.indexOf('interface_link_type()'),

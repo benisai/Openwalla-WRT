@@ -7,7 +7,7 @@ START=96
 STOP=10
 USE_PROCD=1
 
-PROG="/usr/bin/openwalla-dns-monitor"
+PROG="/usr/bin/openwalla-wrt-dns-monitor"
 
 start_service() {
 	local enabled

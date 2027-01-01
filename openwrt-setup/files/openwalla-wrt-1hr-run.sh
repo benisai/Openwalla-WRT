@@ -89,7 +89,7 @@ install_cron() {
 	touch "$CRON_PATH"
 	tmp="/tmp/openwalla/.openwalla-1hr-cron.$$"
 	grep -v "OPENWALLA_1HR_RUN" "$CRON_PATH" >"$tmp" 2>/dev/null || : >"$tmp"
-	echo "0 * * * * mkdir -p /tmp/openwalla; /usr/bin/Openwalla-1hr-run.sh run >/tmp/openwalla/openwalla-1hr-run.last.log 2>&1 $CRON_MARKER" >>"$tmp"
+	echo "0 * * * * mkdir -p /tmp/openwalla; /usr/bin/openwalla-wrt-1hr-run.sh run >/tmp/openwalla/openwalla-1hr-run.last.log 2>&1 $CRON_MARKER" >>"$tmp"
 	cp "$tmp" "$CRON_PATH"
 	rm -f "$tmp"
 	reload_cron

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final script = File(
-    'openwrt-setup/files/Openwalla-5min-run.sh',
+    'openwrt-setup/files/openwalla-wrt-5min-run.sh',
   ).absolute.path;
   late Directory root;
   late Map<String, String> env;
@@ -60,14 +60,14 @@ esac
     await executable('bin/ubus', r'''
 [ "${UBUS_FAIL:-0}" != 1 ] || exit 1
 case "$*" in
-  *openwalla-netify-collector*) [ "${COLLECTOR_MISSING:-0}" = 1 ] || echo 201 ;;
+  *openwalla-wrt-netify-collector*) [ "${COLLECTOR_MISSING:-0}" = 1 ] || echo 201 ;;
   *) [ "${NETIFY_MISSING:-0}" = 1 ] || echo 101 ;;
 esac
 exit 0
 ''');
     await executable('bin/jsonfilter', 'cat\n');
     await executable('bin/killall', 'exit 0\n');
-    for (final name in ['netifyd', 'openwalla-netify-collector', 'cron']) {
+    for (final name in ['netifyd', 'openwalla-wrt-netify-collector', 'cron']) {
       await executable('init/$name', r'''
 name="${0##*/}"
 if [ "$1" = enabled ]; then exit "${SERVICE_DISABLED:-0}"; fi
@@ -93,8 +93,8 @@ exit 0
       expect((await run()).exitCode, 0);
       expect(
         await actions(),
-        'openwalla-netify-collector stop\nnetifyd restart\n'
-        'openwalla-netify-collector start\n',
+        'openwalla-wrt-netify-collector stop\nnetifyd restart\n'
+        'openwalla-wrt-netify-collector start\n',
       );
     },
   );
@@ -111,15 +111,15 @@ exit 0
     expect((await run()).exitCode, 0);
     expect(
       await actions(),
-      'openwalla-netify-collector stop\nnetifyd restart\n'
-      'openwalla-netify-collector start\n',
+      'openwalla-wrt-netify-collector stop\nnetifyd restart\n'
+      'openwalla-wrt-netify-collector start\n',
     );
   });
 
   test('missing collector starts without restarting healthy Netify', () async {
     env['COLLECTOR_MISSING'] = '1';
     expect((await run()).exitCode, 0);
-    expect(await actions(), 'openwalla-netify-collector start\n');
+    expect(await actions(), 'openwalla-wrt-netify-collector start\n');
   });
 
   test(
@@ -145,7 +145,7 @@ exit 0
       expect((await run()).exitCode, 1);
       expect(
         await actions(),
-        'openwalla-netify-collector stop\nnetifyd restart\n',
+        'openwalla-wrt-netify-collector stop\nnetifyd restart\n',
       );
       expect(
         await Directory('${root.path}/run/openwalla-5min-run.lock').exists(),
@@ -191,27 +191,27 @@ exit 0
       for (final interval in ['1min', '5min', '1hr']) {
         expect(
           source,
-          contains('require_file "\$FILES_DIR/Openwalla-$interval-run.sh"'),
+          contains('require_file "\$FILES_DIR/openwalla-wrt-$interval-run.sh"'),
         );
         expect(
           source,
           contains(
-            'install_file "\$FILES_DIR/Openwalla-$interval-run.sh" /usr/bin/Openwalla-$interval-run.sh 0755',
+            'install_file "\$FILES_DIR/openwalla-wrt-$interval-run.sh" /usr/bin/openwalla-wrt-$interval-run.sh 0755',
           ),
         );
         expect(
           source,
-          contains('/usr/bin/Openwalla-$interval-run.sh install-cron'),
+          contains('/usr/bin/openwalla-wrt-$interval-run.sh install-cron'),
         );
       }
     }
     final updater = File(
-      'openwrt-setup/openwalla-components.sh',
+      'openwrt-setup/openwalla-wrt-components.sh',
     ).readAsStringSync();
     expect(
       updater,
       contains(
-        'files/Openwalla-5min-run.sh)\n\t\t\t[ -x /usr/bin/openwalla-devices-collector ] || \\\n\t\t\t\t[ -x /usr/bin/openwalla-netify-collector ] || return 0',
+        'files/openwalla-wrt-5min-run.sh)\n\t\t\t[ -x /usr/bin/openwalla-wrt-devices-collector ] || \\\n\t\t\t\t[ -x /usr/bin/openwalla-wrt-netify-collector ] || return 0',
       ),
     );
     final uninstall = File(
@@ -221,7 +221,10 @@ exit 0
       uninstall,
       isNot(contains('remove_cron_marker "OPENWALLA_5MIN_RUN"')),
     );
-    expect(uninstall, isNot(contains('rm -f /usr/bin/Openwalla-5min-run.sh')));
+    expect(
+      uninstall,
+      isNot(contains('rm -f /usr/bin/openwalla-wrt-5min-run.sh')),
+    );
   });
 
   test(

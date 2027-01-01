@@ -270,7 +270,7 @@ class _NetworkPerformanceScreenState
           .installOpenwallaSetupFeatures(
             const ['network-monitor', 'dns', 'speedtest', 'notifications'],
             postInstallCheck:
-                '[ -x /usr/bin/openwalla-network-monitor ] && [ -x /usr/bin/openwalla-dns-monitor ] && [ -x /usr/bin/openwalla-speedtest-monitor ] && echo OK',
+                '[ -x /usr/bin/openwalla-wrt-network-monitor ] && [ -x /usr/bin/openwalla-wrt-dns-monitor ] && [ -x /usr/bin/openwalla-wrt-speedtest-monitor ] && echo OK',
             onOutput: (chunk) {
               outputBuffer.write(chunk);
               console.setOutput(outputBuffer.toString().trimRight());

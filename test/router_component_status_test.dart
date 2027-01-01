@@ -6,7 +6,7 @@ void main() {
     final status = RouterComponentStatus.parse('''
 AVAILABLE_VERSION|2026.09.28.4
 INSTALLED_VERSION|2026.09.28.3
-OUTDATED|/usr/bin/openwalla-network-monitor
+OUTDATED|/usr/bin/openwalla-wrt-network-monitor
 SUMMARY|managed=12|current=11|updated=0|failed=0
 ''');
 

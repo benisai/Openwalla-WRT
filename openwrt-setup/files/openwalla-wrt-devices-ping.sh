@@ -7,7 +7,7 @@ set -u
 RUNTIME_DIR="${OPENWALLA_RUNTIME_DIR:-/tmp/openwalla}"
 DB_PATH="${OPENWALLA_DEVICES_DB:-$(uci -q get openwalla.devices.db_path 2>/dev/null || true)}"
 DB_PATH="${DB_PATH:-/tmp/openwalla/openwalla-devices.sqlite}"
-LOCK_DIR="$RUNTIME_DIR/openwalla-devices-ping.lock"
+LOCK_DIR="$RUNTIME_DIR/openwalla-wrt-devices-ping.lock"
 
 find_sqlite_bin() {
 	command -v sqlite3 2>/dev/null || command -v sqlite3-cli 2>/dev/null
