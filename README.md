@@ -81,7 +81,7 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 - **Multi-WAN** - Configures WAN failover, load balancing, members, policies, and rules. `Relies on mwan3, optionally luci-app-mwan3, and nftables compatibility packages when required.`
 
-- **Open Source** - GPLv3 licensed, with source code and releases published in the [Openwalla repository](https://github.com/benisai/Openwalla).
+- **Open Source** - GPLv3 licensed, with source code and releases published in the [Openwalla repository](https://github.com/benisai/Openwalla-APK).
 
 ---
 
@@ -140,7 +140,7 @@ Openwalla can install optional router components from **Manage Device > Router S
 
 ### Set Up with the App
 
-1. Install Openwalla from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.mobile) after the listing is published, or use a release from the [Openwalla repository](https://github.com/benisai/Openwalla/releases).
+1. Install Openwalla from [Google Play](https://play.google.com/store/apps/details?id=app.openwalla.mobile) after the listing is published, or use a release from the [Openwalla repository](https://github.com/benisai/Openwalla-APK/releases).
 2. Connect the phone to the OpenWrt router's LAN or Wi-Fi network.
 3. Open Openwalla and enter the router address, normally `192.168.1.1`, the OpenWrt username, normally `root`, and the router password.
 4. Tap **Connect**. Openwalla securely saves the router profile when credential saving is enabled.
@@ -160,8 +160,8 @@ Installer logs and machine-readable results are stored under `/tmp/openwalla/ins
 ### Build from Source
 
 ```bash
-git clone https://github.com/benisai/Openwalla.git
-cd Openwalla
+git clone https://github.com/benisai/Openwalla-APK.git
+cd Openwalla-APK
 flutter pub get
 flutter run
 ```

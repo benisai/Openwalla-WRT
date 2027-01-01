@@ -14,7 +14,7 @@ if [ "${1:-}" = --background ]; then
 	shift
 	job_helper="$OPENWALLA_RUNTIME_DIR/openwalla-install-job.sh"
 	job_download="$job_helper.download.$$"
-	job_base="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/${OPENWALLA_GITHUB_REPO:-benisai/Openwalla}/${OPENWALLA_GITHUB_REF:-main}/openwrt-setup}"
+	job_base="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/${OPENWALLA_GITHUB_REPO:-benisai/Openwalla-APK}/${OPENWALLA_GITHUB_REF:-main}/openwrt-setup}"
 	if command -v wget >/dev/null 2>&1; then
 		wget -qO "$job_download" "$job_base/files/openwalla-install-job.sh" || exit 1
 	else
@@ -125,7 +125,7 @@ have_cmd() {
 	command -v "$1" >/dev/null 2>&1
 }
 
-OPENWALLA_GITHUB_REPO="${OPENWALLA_GITHUB_REPO:-benisai/Openwalla}"
+OPENWALLA_GITHUB_REPO="${OPENWALLA_GITHUB_REPO:-benisai/Openwalla-APK}"
 OPENWALLA_GITHUB_REF="${OPENWALLA_GITHUB_REF:-main}"
 OPENWALLA_RAW_BASE="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/$OPENWALLA_GITHUB_REPO/$OPENWALLA_GITHUB_REF/openwrt-setup}"
 OPENWALLA_VERSION_URL="${OPENWALLA_VERSION_URL:-${OPENWALLA_RAW_BASE%/openwrt-setup}/pub_script_version.yaml}"

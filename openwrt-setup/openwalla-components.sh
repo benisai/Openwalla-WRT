@@ -7,7 +7,7 @@ set -u
 
 [ ! -d /etc/openwalla/router-mode/pending ] || { echo 'ERROR|Confirm or revert the pending Router Mode change before updating helpers'; exit 1; }
 
-RAW_BASE="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/benisai/Openwalla/main/openwrt-setup}"
+RAW_BASE="${OPENWALLA_RAW_BASE:-https://raw.githubusercontent.com/benisai/Openwalla-APK/main/openwrt-setup}"
 VERSION_URL="${OPENWALLA_VERSION_URL:-${RAW_BASE%/openwrt-setup}/pub_script_version.yaml}"
 ACTION="${1:-status}"
 TMP_DIR="/tmp/openwalla/openwalla-component-update.$$"

@@ -257,7 +257,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   ),
                   leading: Icon(Icons.code_rounded, color: colors.primary),
                   title: const Text('Openwalla on GitHub'),
-                  subtitle: const Text('benisai/Openwalla'),
+                  subtitle: const Text('benisai/Openwalla-APK'),
                   trailing: const Icon(Icons.open_in_new_rounded),
                   onTap: () =>
                       _openLink(context, AppConfig.githubRepositoryUrl),
